@@ -285,36 +285,43 @@
             animation: fadeIn 1s ease-out 1s both;
         }
 
+        /* Solid white discs lifted off the navy banner by a soft two-layer
+           shadow; the marks are drawn in the banner navy so that the ORCID
+           iD and the Scholar cap read clearly at small size. */
         .profile-link {
-            width: 40px;
-            height: 40px;
+            width: 42px;
+            height: 42px;
             border-radius: 50%;
-            background: rgba(255, 255, 255, 0.2);
-            backdrop-filter: blur(10px);
-            border: 2px solid rgba(255, 255, 255, 0.3);
+            background: #ffffff;
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: all 0.3s ease;
             text-decoration: none;
+            box-shadow: 0 1px 3px rgba(5, 20, 33, 0.28), 0 6px 16px rgba(5, 20, 33, 0.32);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
 
         .profile-link:hover {
-            background: white;
-            border-color: var(--accent);
-            transform: scale(1.1) translateY(-2px);
-            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            transform: translateY(-3px);
+            box-shadow: 0 0 0 2px var(--accent), 0 2px 5px rgba(5, 20, 33, 0.30), 0 12px 26px rgba(5, 20, 33, 0.38);
         }
 
         .profile-link svg {
-            width: 20px;
-            height: 20px;
-            fill: white;
-            transition: fill 0.3s ease;
+            width: 21px;
+            height: 21px;
+            fill: var(--hero-1);
         }
 
-        .profile-link:hover svg {
-            fill: var(--primary);
+        /* A disc looks smaller than a square of the same width, so the ORCID
+           mark is drawn slightly larger than the other two */
+        .profile-link .orcid-mark {
+            width: 24px;
+            height: 24px;
+        }
+
+        /* The ORCID mark is a navy disc with the iD cut out in white */
+        .profile-link .orcid-id {
+            fill: #ffffff;
         }
 
         .header-right {
@@ -329,20 +336,31 @@
             height: 100%;
         }
 
+        /* Slides are stacked in one grid cell and cross-fade, so the change
+           from the last figure back to the first is as gentle as any other. */
         .carousel-track {
-            display: flex;
+            display: grid;
+            grid-template: 1fr / 1fr;
             height: 100%;
-            transition: transform 0.5s ease-in-out;
         }
 
         .carousel-slide {
-            min-width: 100%;
+            grid-area: 1 / 1;
             height: 100%;
             position: relative;
             display: flex;
             align-items: center;
             justify-content: center;
             background: var(--dark);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 1.6s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s linear 1.6s;
+        }
+
+        .carousel-slide.is-active {
+            opacity: 1;
+            visibility: visible;
+            transition: opacity 1.6s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s;
         }
 
         .carousel-slide img {
@@ -2058,9 +2076,9 @@
                         </a>
 
                         <a href="https://orcid.org/0000-0001-7875-1080" target="_blank" class="profile-link" title="ORCID" aria-label="ORCID record">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" aria-hidden="true" class="orcid-mark">
                                 <path d="M256 128c0 70.7-57.3 128-128 128S0 198.7 0 128 57.3 0 128 0s128 57.3 128 128z"/>
-                                <path fill="#fff" d="M86.3 186.2H70.9V79.1h15.4v107.1zM108.9 79.1h41.6c39.6 0 57 28.3 57 53.6 0 27.5-21.5 53.6-56.8 53.6h-41.8V79.1zm15.4 93.3h24.5c34.9 0 42.9-26.5 42.9-39.7C191.7 111.2 178 93 148 93h-23.7v79.4zM71.3 54.8c0-5.2 4.2-9.4 9.4-9.4s9.4 4.2 9.4 9.4c0 5.2-4.2 9.4-9.4 9.4s-9.4-4.2-9.4-9.4z"/>
+                                <path class="orcid-id" d="M86.3 186.2H70.9V79.1h15.4v107.1zM108.9 79.1h41.6c39.6 0 57 28.3 57 53.6 0 27.5-21.5 53.6-56.8 53.6h-41.8V79.1zm15.4 93.3h24.5c34.9 0 42.9-26.5 42.9-39.7C191.7 111.2 178 93 148 93h-23.7v79.4zM71.3 54.8c0-5.2 4.2-9.4 9.4-9.4s9.4 4.2 9.4 9.4c0 5.2-4.2 9.4-9.4 9.4s-9.4-4.2-9.4-9.4z"/>
                             </svg>
                         </a>
                     </div>
@@ -2077,7 +2095,7 @@
                 <div class="carousel" role="group" aria-roledescription="carousel" aria-label="Research figures">
                     <div class="carousel-track">
                         <!-- Slide 1 -->
-                        <div class="carousel-slide">
+                        <div class="carousel-slide is-active">
                             <img src="research-figure-1.jpg" alt="Vorticity magnitude downstream of elastomeric aortic valve - computational FSI study">
                             <div class="carousel-caption">
                                 Fluid-structure interaction simulations of elastomeric aortic valve dynamics
@@ -3059,20 +3077,57 @@
             map.forEach((_link, section) => navObserver.observe(section));
         })();
 
-        // Carousel functionality
+        // Carousel functionality: cross-fading slides that advance on their
+        // own every 15 s. The timer restarts after any manual change, holds
+        // while the carousel is hovered or focused or the tab is hidden, and
+        // stays off when reduced motion is requested.
         let currentSlide = 0;
         const slides = document.querySelectorAll('.carousel-slide');
         const indicators = document.querySelectorAll('.carousel-indicator');
-        const track = document.querySelector('.carousel-track');
+        const carouselEl = document.querySelector('.carousel');
+        const AUTOPLAY_MS = 15000;
+        const carouselReduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+        let autoplayTimer = 0;
+        let carouselHeld = false;
+
+        function scheduleAutoplay() {
+            clearTimeout(autoplayTimer);
+            if (carouselReduce.matches || carouselHeld || document.hidden) return;
+            autoplayTimer = setTimeout(function () { moveSlide(1); }, AUTOPLAY_MS);
+        }
 
         function updateCarousel() {
-            track.style.transform = `translateX(-${currentSlide * 100}%)`;
+            slides.forEach((slide, index) => {
+                const isActive = index === currentSlide;
+                slide.classList.toggle('is-active', isActive);
+                slide.setAttribute('aria-hidden', isActive ? 'false' : 'true');
+            });
             indicators.forEach((indicator, index) => {
                 const isActive = index === currentSlide;
                 indicator.classList.toggle('active', isActive);
                 indicator.setAttribute('aria-current', isActive ? 'true' : 'false');
             });
+            scheduleAutoplay();
         }
+
+        function holdCarousel(held) {
+            carouselHeld = held;
+            if (held) { clearTimeout(autoplayTimer); } else { scheduleAutoplay(); }
+        }
+
+        // Keyboard focus holds the slides; focus left behind by a mouse click
+        // on an arrow does not, so autoplay resumes once the pointer leaves.
+        const keyboardFocusInside = () => !!carouselEl.querySelector(':focus-visible');
+        carouselEl.addEventListener('mouseenter', function () { holdCarousel(true); });
+        carouselEl.addEventListener('mouseleave', function () { holdCarousel(keyboardFocusInside()); });
+        carouselEl.addEventListener('focusin', function () {
+            if (keyboardFocusInside()) holdCarousel(true);
+        });
+        carouselEl.addEventListener('focusout', function (e) {
+            if (!carouselEl.contains(e.relatedTarget)) holdCarousel(carouselEl.matches(':hover'));
+        });
+        document.addEventListener('visibilitychange', scheduleAutoplay);
+        carouselReduce.addEventListener('change', scheduleAutoplay);
 
         function moveSlide(direction) {
             currentSlide += direction;
