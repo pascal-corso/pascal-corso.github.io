@@ -26,7 +26,7 @@
     <title>Dr Pascal Corso | Cardiovascular Biomechanics Researcher | ETH Zurich</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Sacramento&display=swap" rel="stylesheet">
 
     <!-- Google Tag Manager -->
     <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -59,10 +59,11 @@
             --hairline: rgba(29, 77, 109, 0.09);
 
             /* Typography */
-            --font-body: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
-            /* One family across the whole page. --font-display is kept as an
-               alias so a display face could be introduced later in one place. */
+            --font-body: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            /* One family for text and headings; the name alone is set in a
+               monoline script, matching the CV. */
             --font-display: var(--font-body);
+            --font-name: 'Sacramento', 'Brush Script MT', cursive;
             --size-h1: clamp(2.4rem, 1.75rem + 2.6vw, 3.5rem);
             --size-h2: clamp(1.85rem, 1.45rem + 1.5vw, 2.5rem);
             --size-h3: clamp(1.25rem, 1.12rem + 0.5vw, 1.5rem);
@@ -453,6 +454,21 @@
             margin-bottom: 1rem;
             letter-spacing: -0.02em;
             animation: slideUp 1s ease-out 0.2s both;
+        }
+
+        /* The name in Sacramento: a script face reads smaller than a grotesque
+           at the same size, so it is scaled up and given regular weight. */
+        h1 .name {
+            font-family: var(--font-name);
+            font-size: 1.55em;
+            font-weight: 400;
+            line-height: 1;
+            letter-spacing: 0;
+        }
+
+        /* Room for the tall loops of the script capitals under the icons */
+        .header-info h1 {
+            margin-top: 2rem;
         }
 
         @keyframes slideUp {
@@ -1842,7 +1858,7 @@
             position: absolute;
             right: 2rem;
             bottom: 2rem;
-            font: 500 0.8rem/1 'IBM Plex Sans', sans-serif;
+            font: 500 0.8rem/1 var(--font-body);
             letter-spacing: 0.14em;
             text-transform: uppercase;
             color: rgba(255, 255, 255, 0.78);
@@ -2049,10 +2065,10 @@
                         </a>
                     </div>
 
-                    <h1><span class="highlight">Pascal Corso</span></h1>
+                    <h1><span class="highlight name">Pascal Corso</span></h1>
                     <p class="subtitle"><strong><span class="highlight">Dr sc. ETH Zurich &amp; Mechanical Engineer</span></strong></p>
                     <p class="subtitle">Researcher in Cardiovascular Biomechanics | Entrepreneur</p>
-                    <p class="tagline"><i>Fusing fluid and solid mechanics, in silico simulations, in vitro testing, machine learning to advance medical technology and improve patient care.</i></p>
+                    <p class="tagline"><i>Fusing fluid and solid mechanics, in silico simulations, in vitro testing and machine learning to advance medical technology and improve patient care.</i></p>
                 </div>
             </div>
 
@@ -2083,9 +2099,9 @@
                         </div>
                         <!-- Slide 4 -->
                         <div class="carousel-slide">
-                            <img src="research-figure-4.jpg" alt="Bioprosthetic aortic valve calcification: comparison of ex vivo microCT measurements and in silico leaflet fields prediction" loading="lazy">
+                            <img src="research-figure-4.jpg" alt="Bioprosthetic aortic valve calcification: comparison of ex vivo micro-CT measurements with in silico predictions of leaflet fields" loading="lazy">
                             <div class="carousel-caption">
-                                Calcification in bioprosthetic aortic valves - In silico predictions correlated with ex vivo micro-CT data from explanted valves
+                                Calcification in bioprosthetic aortic valves: in silico predictions correlated with ex vivo micro-CT data from explanted valves
                             </div>
                         </div>
                     </div>
@@ -2126,10 +2142,10 @@
                 <h2>About me</h2>
                 <div class="about-body">
                 <p>
-                    As a researcher specialised in <span class="highlight">cardiovascular biomechanics</span>, computational and experimental <span class="highlight">fluid dynamics</span>, I aim to advance <span class="highlight">prosthetic heart valve technology</span>. Ten years of research into aortic flow abnormalities forms the bedrock of the methods devised to assess valve performance and refine prosthetic valve design towards <span class="highlight">greater durability</span> and more <span class="highlight">favourable haemodynamics</span>. My research trajectory reflects deliberate progression towards improving <span class="highlight">cardiovascular prosthesis design</span>. Beginning with flow-diverter stents during my mechanical engineering studies at the University of Mons (2008-2013), I advanced to examining, through doctoral research, laminar-turbulent transitions downstream of stenotic and artificial aortic valves at ETH Zurich (2016-2020). As a postdoctoral researcher at the University of Bern (2020-2024), I led the computational haemodynamics sub-group and investigated the fluid-structure interaction dynamics at the root of valve calcification and flow disturbances in bioprosthetic aortic valves, with published findings covering failure modes and leaflet-design-dependent behaviour.
+                    As a researcher specialised in <span class="highlight">cardiovascular biomechanics</span> and in computational and experimental <span class="highlight">fluid dynamics</span>, I aim to advance <span class="highlight">prosthetic heart valve technology</span>. Ten years of research into aortic flow abnormalities forms the bedrock of the methods devised to assess valve performance and refine prosthetic valve design towards <span class="highlight">greater durability</span> and more <span class="highlight">favourable haemodynamics</span>. My research trajectory reflects a deliberate progression towards improving <span class="highlight">cardiovascular prosthesis design</span>. Beginning with flow-diverter stents during my mechanical engineering studies at the University of Mons (2008&ndash;2013), I advanced to examining, through doctoral research, laminar-turbulent transitions downstream of stenotic and artificial aortic valves at ETH Zurich (2015&ndash;2020). As a postdoctoral researcher at the University of Bern (2020&ndash;2024), I led the computational haemodynamics sub-group and investigated the fluid-structure interaction dynamics at the root of valve calcification and flow disturbances in bioprosthetic aortic valves, with published findings covering failure modes and leaflet-design-dependent behaviour.
                 </p>
                 <p>
-                    I am currently pursuing academic and entrepreneurial avenues for <span class="highlight">next-generation aortic valve design</span>, drawing on experimental flow measurements and advanced computational methods. I secured over <span class="highlight">650,000 node-hours on hybrid supercomputing nodes</span> for this work, affording comprehensive valve performance evaluation prior to prototyping and animal testing. My recent position at the Swiss Data Science Center deepened my <span class="highlight">machine learning</span> capabilities, now channelled into a <span class="highlight">valve optimisation platform</span>. A parallel CAS in Entrepreneurial Leadership in Technology Ventures at ETH Zurich grounds this work in business development, product-to-market fit and commercialisation strategy. Since late 2024, as independent endeavours, I have led <span class="highlight">three concurrent projects</span>, submitted <span class="highlight">six grant and fellowship proposals</span> across Swiss, Belgian and European schemes, presented at <span class="highlight">five international conferences</span>, given an <span class="highlight">invited seminar at EPFL</span>, maintained an active publication record and reached the final interview stage for <span class="highlight">three assistant professor</span> positions at European universities.
+                    I am currently pursuing academic and entrepreneurial avenues for <span class="highlight">next-generation aortic valve design</span>, drawing on experimental flow measurements and advanced computational methods. I secured over <span class="highlight">650,000 node-hours on hybrid supercomputing nodes</span> for this work, affording a thorough evaluation of valve performance before prototyping and animal testing. My position at the Swiss Data Science Center has deepened my <span class="highlight">machine learning</span> expertise, now channelled into a <span class="highlight">valve optimisation platform</span>. A parallel CAS in Entrepreneurial Leadership in Technology Ventures at ETH Zurich grounds this work in business development, product-market fit and commercialisation strategy. Since late 2024, working independently, I have led <span class="highlight">three concurrent projects</span>, submitted <span class="highlight">six grant and fellowship proposals</span> across Swiss, Belgian and European schemes, presented at <span class="highlight">five international conferences</span>, given an <span class="highlight">invited seminar at EPFL</span>, maintained an active publication record and reached the final interview stage for <span class="highlight">three assistant professor</span> positions at European universities.
                 </p>
                 </div>
             </div>
@@ -2140,20 +2156,20 @@
 
                 <div class="news-item">
                     <div class="news-meta">
-                        <span class="news-date">Aug 2026 - Accepted</span>
+                        <span class="news-date">Aug 2026 &ndash; Accepted</span>
                         <span class="news-tag preprint">Journal article</span>
                     </div>
-                    <p>Accepted for publication in <strong>npj Digital Medicine</strong> (Nature Portfolio): <a href="https://www.nature.com/articles/s41746-026-03212-1" target="_blank" rel="noopener">"Predicting calcification risk in prosthetic aortic valves: a hybrid physics-based and machine learning approach"</a>. Available in open access. DOI: https://doi.org/10.1038/s41746-026-03212-1. The <a href="https://zenodo.org/records/19511389" target="_blank" rel="noopener">preprint</a> remains available on <strong>Zenodo</strong>.</p>
+                    <p>Accepted for publication in <strong>npj Digital Medicine</strong> (Nature Portfolio): <a href="https://www.nature.com/articles/s41746-026-03212-1" target="_blank" rel="noopener">"Predicting calcification risk in prosthetic aortic valves: a hybrid physics-based and machine learning approach"</a>. Open access. DOI: https://doi.org/10.1038/s41746-026-03212-1. The <a href="https://zenodo.org/records/19511389" target="_blank" rel="noopener">preprint</a> remains available on <strong>Zenodo</strong>.</p>
                     <p><strong>Authors:</strong> P. Corso, G. Tagliavini, M. G. C. Nestola, F. B. Coulter.</p>
                 </div>
                 
                 <div class="news-item">
                     <div class="news-meta">
-                        <span class="news-date">Apr 2026 - Apr 2027</span>
+                        <span class="news-date">Apr 2026 &ndash; Apr 2027</span>
                         <span class="news-tag editorial">Guest Editor</span>
                     </div>
                     <p>Serving as guest editor for a Special Issue of <strong><a href="https://www.mdpi.com/journal/biomimetics" target="_blank">Biomimetics</a></strong> (MDPI; CiteScore 6.2, IF 4.2) titled <a href="https://www.mdpi.com/journal/biomimetics/special_issues/3T89E72PB1" target="_blank">"Bioinspired Valve Engineering and Cardiovascular Modeling"</a>.</p>
-                    <p><strong>Submission deadline:</strong> 30 April 2027 (extended deadline). Contributions welcome.</p>
+                    <p><strong>Submission deadline:</strong> 30 April 2027 (extended). Contributions welcome.</p>
                 </div>
 
                 <div class="news-item">
@@ -2161,12 +2177,12 @@
                         <span class="news-date">July 2026</span>
                         <span class="news-tag conference">Conference</span>
                     </div>
-                    <p>Presenting at the <a href="https://wccm-eccomas2026.org/" target="_blank"><strong>17<sup>th</sup> World Congress on Computational Mechanics (WCCM) &amp; 10<sup>th</sup> European Congress on Computational Methods in Applied Sciences and Engineering (ECCOMAS)</strong></a>, Munich, Germany (19-24 July 2026).</p>
+                    <p>Presented at the <a href="https://wccm-eccomas2026.org/" target="_blank"><strong>17<sup>th</sup> World Congress on Computational Mechanics (WCCM) &amp; 10<sup>th</sup> European Congress on Computational Methods in Applied Sciences and Engineering (ECCOMAS)</strong></a>, Munich, Germany (19&ndash;24 July 2026).</p>
                     <p><strong>Talk:</strong> <a href="https://wccm-eccomas2026.org/event/session/f6a81b29-4163-11f1-986a-000c29ddfc0c" target="_blank">"Strain-based finite-time Lyapunov exponents for calcification risk classification in bioprosthetic and elastomeric aortic valves"</a>.</p>
                     <p><strong>Speaker:</strong> P. Corso.</p>
-                    <p><strong>Session:</strong> MS120A "Recent Advances in Computational Methods for the Cardiovascular System I" - 20 July 2026, 11:30-13:00.</p>
+                    <p><strong>Session:</strong> MS120A "Recent Advances in Computational Methods for the Cardiovascular System I", 20 July 2026, 11:30&ndash;13:00.</p>
                     <p><strong>Based on:</strong> Tsolaki, Corso et al., <em>Acta Biomaterialia</em> 2023 (<a href="https://doi.org/10.1016/j.actbio.2023.07.044" target="_blank">DOI</a>) and Corso et al., Zenodo preprint 2026 (<a href="https://doi.org/10.5281/zenodo.19511389" target="_blank">DOI</a>).</p>
-                    <p>My <strong>image entry</strong> <a href="https://doi.org/10.5281/zenodo.21821128" target="_blank">"Zone of bloody shear"</a> was shortlisted as a finalist in the Arts &amp; Science Contest.</p>
+                    <p>My <strong>image entry</strong> <a href="https://doi.org/10.5281/zenodo.21821128" target="_blank">"Zone of Bloody Shear"</a> was shortlisted as a finalist in the Arts &amp; Science Contest.</p>
                 </div>
 
                 <div class="news-item">
@@ -2174,18 +2190,19 @@
                         <span class="news-date">Mar 2026</span>
                         <span class="news-tag seminar">Seminar</span>
                     </div>
-                    <p>Invited speaker at <strong>EPFL</strong> - <a href="https://memento.epfl.ch/event/prosthetic-aortic-valve-performance-assessment-fsi/" target="_blank">"Prosthetic aortic valve performance assessment: FSI simulations, spectral analysis and FTLE-based calcification prediction"</a>.</p>
+                    <p>Invited seminar at <strong>EPFL</strong>: <a href="https://memento.epfl.ch/event/prosthetic-aortic-valve-performance-assessment-fsi/" target="_blank">"Prosthetic aortic valve performance assessment: FSI simulations, spectral analysis and FTLE-based calcification prediction"</a>.</p>
                     <p><strong>Organiser:</strong> Prof. S. Deparis (EPFL).</p>
                     <p><strong>Date, time, place:</strong> 10 March 2026, 16:15, <a href="https://map.epfl.ch/?dim_floor=1&lang=fr&dim_lang=fr&tree_group_layers_centres_nevralgiques_grp=&tree_group_layers_mobilite_acces_grp=metro&tree_group_layers_restauration_et_commerces_grp=&tree_group_layers_enseignement=guichet_etudiants&tree_group_layers_services_campus_grp=information_epfl&tree_group_layers_equipements_grp=&baselayer_ref=grp_backgrounds&map_x=2533190&map_y=1152494&map_zoom=13&tree_groups=centres_nevralgiques_grp%2Cmobilite_acces_grp%2Crestauration_et_commerces_grp%2Censeignement%2Cservices_campus_grp%2Cequipements_grp" target="_blank">CM 1 517</a>.</p>
                 </div>
 
                 <div class="news-item">
                     <div class="news-meta">
-                        <span class="news-date">Feb 2026 - Under review</span>
+                        <span class="news-date">Feb 2026 &ndash; Ranked first</span>
                         <span class="news-tag grant">Grant</span>
                     </div>
                     <p><strong>Innoviris "Brains for Brussels"</strong></p>
-                    <p><strong>Proposal title:</strong> Automated Design And Personalised Tissue-engineered Aortic Valves.</p>
+                    <p><strong>Proposal title:</strong> Automated Design and Personalised Tissue-engineered Aortic Valves (ADAPT-AV).</p>
+                    <p><strong>Status:</strong> ranked first in the scientific evaluation and sole project put forward to the Brussels government; funding decision pending.</p>
                     <p><strong>Role:</strong> Principal Investigator.</p>
                     <p><strong>Host:</strong> Prof. B. Haut, Université libre de Bruxelles (ULB).</p>
                     <p><strong>Collaborative support:</strong> Dr F. Vanden Eynden, Hôpital Universitaire de Bruxelles (H.U.B.), Prof. J. Goole (ULB), Knowledge Transfer Office (KTO/ULB).</p>
@@ -2242,11 +2259,11 @@
                             <dl class="vx-meta">
                                 <dt>Role</dt><dd>Project lead</dd>
                             </dl>
-                            <p class="vx-text">Developing DurAbleValve, a computational platform combining fluid-structure interaction simulations, Bayesian optimisation and accelerated calcification testing for prosthetic valve design. The platform optimises patient-specific valve design to simultaneously reduce calcification risk, minimise thrombogenic flow patterns and achieve physiological haemodynamics with reduced turbulent energy dissipation. The underlying FSI solver has been validated on multiple fronts: against tomographic Particle Image Velocimetry (PIV) flow fields and literature leaflet kinematics (flutter regimes and leaflet opening) and, for calcification prediction, against ex vivo micro-CT imaging of explanted calcified bovine pericardial leaflets.</p>
+                            <p class="vx-text">Developing DurAbleValve, a computational platform combining fluid-structure interaction simulations, Bayesian optimisation and accelerated calcification testing for prosthetic valve design. The platform tailors the design of patient-specific valves to reduce calcification risk, minimise thrombogenic flow patterns and achieve physiological haemodynamics with lower turbulent energy dissipation. The underlying FSI solver has been validated on multiple fronts: against tomographic particle image velocimetry (PIV) flow fields and leaflet kinematics reported in the literature (flutter regimes and leaflet opening) and, for calcification prediction, against ex vivo micro-CT imaging of explanted calcified bovine pericardial leaflets.</p>
                             <ul class="vx-keywords" aria-label="Keywords">
                                 <li>Patient-specific design</li>
-                                <li>Multi-front validated FSI simulations</li>
-                                <li>Medtech startup</li>
+                                <li>Validated FSI simulations</li>
+                                <li>Medtech start-up</li>
                             </ul>
                         </article>
 
@@ -2256,7 +2273,7 @@
                                 <dt>Role</dt><dd>Project lead</dd>
                                 <dt>Collaboration</dt><dd>Swiss Data Science Center, ETH Zurich</dd>
                             </dl>
-                            <p class="vx-text">Developing deep generative models (conditional variational autoencoders, latent diffusion models) to enhance spatial resolution of biomedical imaging data. Trained on mouse brain mass spectrometry data and cardiovascular 3D particle tracking velocimetry fields, with 4D Flow MRI extension planned. Integrated into the valve optimisation platform.</p>
+                            <p class="vx-text">Developing deep generative models (conditional variational autoencoders, latent diffusion models) to enhance the spatial resolution of biomedical imaging data. The models, trained on mouse brain mass spectrometry data and cardiovascular 3D particle tracking velocimetry fields, feed into the valve optimisation platform; an extension to 4D Flow MRI is planned.</p>
                             <ul class="vx-keywords" aria-label="Keywords">
                                 <li>Generative AI</li>
                                 <li>Super-resolution</li>
@@ -2270,7 +2287,7 @@
                                 <dt>Role</dt><dd>Project lead</dd>
                                 <dt>Collaboration</dt><dd>Dr F. Coulter, ETH Zurich</dd>
                             </dl>
-                            <p class="vx-text">Comparing 3D-printed polymeric valves (two leaflet designs) to biological counterparts through validated FSI simulations on HPC infrastructure. Unsupervised clustering of haemodynamic-derived and leaflet-strain-based metrics classifies calcification risk. Flow and leaflet motion analyses characterise pathological patterns and transitional laminar-to-turbulent structures downstream.</p>
+                            <p class="vx-text">Comparing 3D-printed polymeric valves (two leaflet designs) with bioprosthetic counterparts through validated FSI simulations on HPC infrastructure. Unsupervised clustering of haemodynamic and leaflet-strain metrics classifies calcification risk. Flow and leaflet motion analyses characterise pathological patterns and transitional laminar-to-turbulent structures downstream of the valves.</p>
                             <ul class="vx-keywords" aria-label="Keywords">
                                 <li>Polymeric valves</li>
                                 <li>Transitional haemodynamics</li>
@@ -2299,7 +2316,7 @@
                     <div class="timeline">
                         <div class="timeline-item">
                             <div class="year">2026</div>
-                            <p><strong><u>Corso P.</u></strong>, Tagliavini G., Nestola M. G. C., et al. <a class="ref-link" href="https://doi.org/10.1038/s41746-026-03212-1" target="_blank">"Predicting calcification risk in prosthetic aortic valves: a hybrid physics-based and machine learning approach"</a> <em>npj Digital Medicine</em>, In press</p>
+                            <p><strong><u>Corso P.</u></strong>, Tagliavini G., Nestola M. G. C., et al. <a class="ref-link" href="https://doi.org/10.1038/s41746-026-03212-1" target="_blank">"Predicting calcification risk in prosthetic aortic valves: a hybrid physics-based and machine learning approach"</a> <em>npj Digital Medicine</em>, in press</p>
                         </div>
                         <div class="timeline-item">
                             <div class="year">2025</div>
@@ -2323,7 +2340,7 @@
                         </div>
                         <div class="timeline-item">
                             <div class="year">2023</div>
-                            <p>Tsolaki E., <strong><u>Corso P.</u> (co-first author)</strong>, Zboray R. et al. <a class="ref-link" href="https://doi.org/10.1016/j.actbio.2023.07.044" target="_blank">"Multiscale Multimodal Investigation and Simulation of Structural Alterations in Failed Bioprosthetic Heart Valves"</a> <em>Acta Biomaterialia</em>, 169(1):138-154</p>
+                            <p>Tsolaki E., <strong><u>Corso P.</u> (co-first author)</strong>, Zboray R., et al. <a class="ref-link" href="https://doi.org/10.1016/j.actbio.2023.07.044" target="_blank">"Multiscale Multimodal Investigation and Simulation of Structural Alterations in Failed Bioprosthetic Heart Valves"</a> <em>Acta Biomaterialia</em>, 169(1):138&ndash;154</p>
                         </div>
                         <div class="timeline-item">
                             <div class="year">2021</div>
@@ -2335,19 +2352,19 @@
                         </div>
                         <div class="timeline-item">
                             <div class="year">2021</div>
-                            <p><strong><u>Corso P.</u></strong>, Walheim J., Dillinger H., et al. <a class="ref-link" href="https://doi.org/10.1002/mrm.28795" target="_blank">"Toward an accurate estimation of wall shear stress from 4D flow magnetic resonance downstream of a severe stenosis"</a> <em>Magnetic Resonance in Medicine</em>, 86(3):1531-1543</p>
+                            <p><strong><u>Corso P.</u></strong>, Walheim J., Dillinger H., et al. <a class="ref-link" href="https://doi.org/10.1002/mrm.28795" target="_blank">"Toward an accurate estimation of wall shear stress from 4D flow magnetic resonance downstream of a severe stenosis"</a> <em>Magnetic Resonance in Medicine</em>, 86(3):1531&ndash;1543</p>
                         </div>
                         <div class="timeline-item">
                             <div class="year">2021</div>
-                            <p><strong><u>Corso P.</u></strong>, Giannakopoulos G., Gülan U., Frouzakis E.Ch., Holzner M. <a class="ref-link" href="https://doi.org/10.1109/TBME.2020.3018173" target="_blank">"A Novel Estimation Approach of Pressure Gradient and Haemodynamic Stresses as Indicators of Pathological Aortic Flow Using Subvoxel Modelling"</a> <em>IEEE Transactions on Biomedical Engineering</em>, 68(3):980-991</p>
+                            <p><strong><u>Corso P.</u></strong>, Giannakopoulos G., Gülan U., Frouzakis E.Ch., Holzner M. <a class="ref-link" href="https://doi.org/10.1109/TBME.2020.3018173" target="_blank">"A Novel Estimation Approach of Pressure Gradient and Haemodynamic Stresses as Indicators of Pathological Aortic Flow Using Subvoxel Modelling"</a> <em>IEEE Transactions on Biomedical Engineering</em>, 68(3):980&ndash;991</p>
                         </div>
                         <div class="timeline-item">
                             <div class="year">2019</div>
-                            <p>Gülan U., Appa H., <strong><u>Corso P.</u></strong>, et al. <a class="ref-link" href="https://doi.org/10.1111/aor.13504" target="_blank">"Performance of the Transcatheter Aortic-Valve Implantation (TAVI) on Blood Flow Hemodynamics: An Optical Imaging-based In Vitro Study"</a> <em>Artificial Organs</em>, 43(10):282-293</p>
+                            <p>Gülan U., Appa H., <strong><u>Corso P.</u></strong>, et al. <a class="ref-link" href="https://doi.org/10.1111/aor.13504" target="_blank">"Performance of the Transcatheter Aortic-Valve Implantation (TAVI) on Blood Flow Hemodynamics: An Optical Imaging-based In Vitro Study"</a> <em>Artificial Organs</em>, 43(10):282&ndash;293</p>
                         </div>
                         <div class="timeline-item">
                             <div class="year">2019</div>
-                            <p><strong><u>Corso P.</u></strong>, Gülan U., Cohrs N., et al. <a class="ref-link" href="https://doi.org/10.1007/s10439-019-02289-y" target="_blank">"Comprehensive in vitro study of the flow past two transcatheter aortic valves: comparison with a severe stenotic case"</a> <em>Annals of Biomedical Engineering</em>, 47(11):2241-2257</p>
+                            <p><strong><u>Corso P.</u></strong>, Gülan U., Cohrs N., et al. <a class="ref-link" href="https://doi.org/10.1007/s10439-019-02289-y" target="_blank">"Comprehensive in vitro study of the flow past two transcatheter aortic valves: comparison with a severe stenotic case"</a> <em>Annals of Biomedical Engineering</em>, 47(11):2241&ndash;2257</p>
                         </div>
                     </div>
                 </div>
@@ -2442,7 +2459,7 @@
                             </ol>
                         </div>
                     </div>
-                    <p class="section-note">10+ international conference presentations spanning fluid mechanics, biomechanics and computer methods</p>
+                    <p class="section-note">More than 15 international conference presentations spanning fluid mechanics, biomechanics and computer methods</p>
                 </div>
             </div><!-- end .section-body -->
         </div>
@@ -2463,9 +2480,10 @@
                     <!-- ══ Feb 2026 ══ -->
                     <div class="timeline-item">
                         <div class="year">Feb 2026</div>
-                        <h3>Innoviris "Brains for Brussels" Grant <span class="status-badge under-review">Under review</span></h3>
-                        <div class="institution">Innoviris - Brussels Institute for Research and Innovation</div>
-                        <p><strong>Proposal title:</strong> Automated Design and Personalised Tissue-engineered Aortic Valves.</p>
+                        <h3>Innoviris "Brains for Brussels" Grant <span class="status-badge excellent">Ranked first</span></h3>
+                        <div class="institution">Innoviris, Brussels Institute for Research and Innovation</div>
+                        <p><strong>Proposal title:</strong> Automated Design and Personalised Tissue-engineered Aortic Valves (ADAPT-AV).</p>
+                        <p><strong>Status:</strong> Ranked first in the scientific evaluation and sole project put forward to the Brussels government | Funding decision pending</p>
                         <p><strong>Host:</strong> Prof. B. Haut, Université libre de Bruxelles (ULB)</p>
                         <p><strong>Collaborative support:</strong> Dr F. Vanden Eynden (Hôpital Universitaire de Bruxelles, H.U.B.), Prof. J. Goole (ULB), Knowledge Transfer Office (KTO/ULB)</p>
                     </div>
@@ -2473,12 +2491,12 @@
                     <!-- ══ FNRS CQ: combined Jan 2025 & Jan 2026 submissions ══ -->
                     <div class="timeline-item" id="fnrs-cq">
                         <div class="year">Jan 2026 / Jan 2025</div>
-                        <h3>F.R.S.-FNRS Research Associate ("Chercheur Qualifié") Grant <span class="status-badge excellent">Rated "A - Excellent"</span></h3>
+                        <h3>F.R.S.-FNRS Research Associate ("Chercheur Qualifié") Grant <span class="status-badge excellent">Rated "A &ndash; Excellent"</span></h3>
                         <div class="institution">Belgian National Fund for Scientific Research (F.R.S.-FNRS)</div>
-                        <p><span class="highlight">Independent research position</span> proposal combining <strong>multiphysics simulations with data-driven optimisation of patient-specific polymeric aortic valves</strong>. Submitted twice, each time awarded the <span class="highlight">top grade "A - Excellent"</span> yet unfunded owing to the exceptionally low success rate.</p>
+                        <p><span class="highlight">Independent research position</span> proposal combining <strong>multiphysics simulations with data-driven optimisation of patient-specific polymeric aortic valves</strong>. Submitted twice, each time graded <span class="highlight">"A &ndash; Excellent"</span> but not funded, given the exceptionally low success rate.</p>
                         <ul class="subproposals">
                             <li><strong>January 2026 (resubmission):</strong> revised in light of the evaluators' feedback on the first submission. <span class="meta-label">Proposal title:</span> <em>Integrated Multiphysics Simulations and Machine Learning for the Automated Optimisation of Patient-Specific Polymeric Aortic Valves across Haemodynamics, Durability and Mechanics</em>. Third and final submission permitted. <span class="meta-label">Collaborative support:</span> Prof. C. Oury (Université de Liège), Prof. U. Morbiducci (Politecnico di Torino), Dr S. Celi (Fondazione Toscana G. Monasterio), Dr F. Vanden Eynden (H.U.B.).</li>
-                            <li><strong>January 2025 (first submission):</strong> iValve Platform for AI-driven optimisation of patient-specific polymeric aortic valves. Resubmitted in Jan 2026. <span class="meta-label">Collaborative support:</span> Dr F. Coulter (ETH Zurich), Dr E. Krymova (Swiss Data Science Center), Prof. U. Morbiducci (Politecnico di Torino).</li>
+                            <li><strong>January 2025 (first submission):</strong> iValve Platform for AI-driven optimisation of patient-specific polymeric aortic valves. Resubmitted in January 2026. <span class="meta-label">Collaborative support:</span> Dr F. Coulter (ETH Zurich), Dr E. Krymova (Swiss Data Science Center), Prof. U. Morbiducci (Politecnico di Torino).</li>
                         </ul>
                         <p><strong>Host:</strong> Prof. B. Haut, Université libre de Bruxelles (ULB)</p>
                     </div>
@@ -2486,8 +2504,8 @@
                     <!-- ══ Oct 2025 ══ -->
                     <div class="timeline-item" id="iris2025">
                         <div class="year">Oct 2025</div>
-                        <h3>IRIS Fellowship (ULB/VUB - MSCA COFUND) <span class="status-badge excellent">Rated "Excellent"</span></h3>
-                        <div class="institution">Université libre de Bruxelles / Vrije Universiteit Brussel - Marie Skłodowska-Curie Actions COFUND</div>
+                        <h3>IRIS Fellowship (ULB/VUB, MSCA COFUND) <span class="status-badge excellent">Rated "Excellent"</span></h3>
+                        <div class="institution">Université libre de Bruxelles / Vrije Universiteit Brussel, Marie Skłodowska-Curie Actions COFUND</div>
                         <p><strong>Status:</strong> Not granted (reserve list) | Score: <span class="highlight">88.17/100</span>, above the 85/100 MSCA Seal of Excellence threshold | Invited to resubmit to the second call</p>
                         <p>Postdoctoral fellowship proposal (ADAPT-AV) for the first computational framework simultaneously optimising leaflet geometry and collagen fibre architecture in tissue-engineered aortic valves through GPU-accelerated fluid-structure interaction simulations and Bayesian optimisation.</p>
                         <p><strong>Host:</strong> Prof. B. Haut, ULB</p>
@@ -2495,9 +2513,9 @@
                     </div>
 
                     <div class="timeline-item">
-                        <div class="year">2024 - 2025</div>
+                        <div class="year">2024 &ndash; 2025</div>
                         <h3>Swiss National Supercomputing Centre (CSCS) Grant <span class="status-badge granted">Granted</span></h3>
-                        <div class="institution">300,000 node-hours (equivalent to ~240,000 CHF) in hybrid CPU-GPU computing resources | Project ID s1284 | <i>Piz Daint</i> and <i>Daint.Alps</i> supercomputers</div>
+                        <div class="institution">300,000 node-hours (equivalent to ca. CHF 240,000) in hybrid CPU-GPU computing resources | Project ID s1284 | <i>Piz Daint</i> and <i>Daint.Alps</i> supercomputers</div>
                         <p>Geometrical and material parameter optimisation of 3D-printed silicone aortic valves from computational data.</p>
                     </div>
 
@@ -2506,7 +2524,7 @@
                         <h3>SNSF Ambizione Grant</h3>
                         <div class="institution">Swiss National Science Foundation</div>
                         <p><strong>Status:</strong> Not granted (15% success rate)</p>
-                        <p>Independent group leader position for MLAVOpt: data-driven platform for customised polymeric valve design and optimisation.</p>
+                        <p>Independent group leader position for MLAVOpt, a data-driven platform for customised polymeric valve design and optimisation.</p>
                         <p><strong>Host:</strong> Prof. F. Coletti, ETH Zurich</p>
                         <p><strong>Collaborative support:</strong> ETH Zurich (Dr F. Coulter), Swiss Data Science Center (Dr E. Krymova), Politecnico di Torino (Prof. U. Morbiducci)</p>
                     </div>
@@ -2516,7 +2534,7 @@
                         <h3>SNSF-BRIDGE Proof of Concept Grant</h3>
                         <div class="institution">Swiss National Science Foundation | Innosuisse</div>
                         <p><strong>Status:</strong> Not granted (16% success rate)</p>
-                        <p>Commercialisation pathway for 3D-printed elastomeric valve prosthesis using in vitro-in silico platform to translate calcification insights into improved durability.</p>
+                        <p>Commercialisation pathway for a 3D-printed elastomeric valve prosthesis, using an in vitro and in silico platform to turn findings on calcification into improved durability.</p>
                         <p><strong>Host:</strong> Prof. C. Menon, ETH Zurich</p>
                         <p><strong>Collaborative support:</strong> Dr F. Coulter, ETH Zurich</p>
                         <p><strong>Industry support:</strong> Hi-D Imaging AG (CEO letter)</p>
@@ -2524,21 +2542,21 @@
                     </div>
 
                     <div class="timeline-item">
-                        <div class="year">2023 - 2024</div>
+                        <div class="year">2023 &ndash; 2024</div>
                         <h3>Swiss National Supercomputing Centre (CSCS) Grant <span class="status-badge granted">Granted</span></h3>
-                        <div class="institution">308,000 node-hours (equivalent to ~245,000 CHF) in hybrid CPU-GPU computing resources | Project ID s1210 | <i>Piz Daint</i> supercomputer</div>
-                        <p>3D-printed aortic valves in patient-specific aorta: computational performance study.</p>
+                        <div class="institution">308,000 node-hours (equivalent to ca. CHF 245,000) in hybrid CPU-GPU computing resources | Project ID s1210 | <i>Piz Daint</i> supercomputer</div>
+                        <p>3D-printed aortic valves in a patient-specific aorta: computational performance study.</p>
                     </div>
 
                     <div class="timeline-item">
-                        <div class="year">2022 - 2023</div>
+                        <div class="year">2022 &ndash; 2023</div>
                         <h3>Swiss National Supercomputing Centre (CSCS) Grant <span class="status-badge granted">Granted</span></h3>
-                        <div class="institution">62,500 node-hours (equivalent to ~50,000 CHF) in hybrid CPU-GPU computing resources | Project ID s1153 | <i>Piz Daint</i> supercomputer</div>
+                        <div class="institution">62,500 node-hours (equivalent to ca. CHF 50,000) in hybrid CPU-GPU computing resources | Project ID s1153 | <i>Piz Daint</i> supercomputer</div>
                         <p>Leaflet motion and flow characteristics of 3D-printed fibre-reinforced aortic valves.</p>
                     </div>
 
                 </div><!-- end .timeline -->
-                <p class="section-note">Total funded computing resources: ~535,000 CHF equivalent | Multiple competitive proposals with excellent ratings</p>
+                <p class="section-note">Total funded computing resources: ca. CHF 535,000 equivalent | Multiple competitive proposals with excellent ratings</p>
             </div><!-- end .section-body -->
         </div>
     </section>
@@ -2555,52 +2573,52 @@
             <div class="section-body">
                 <div class="timeline">
                     <div class="timeline-item">
-                        <div class="year">2026 - 2027</div>
+                        <div class="year">2026 &ndash; 2027</div>
                         <h3>Experimental Flow Research Engineer</h3>
                         <div class="institution">Hi-D Imaging AG, Switzerland</div>
-                        <p>Part-time role concurrent with independent research. Performing three-dimensional Particle Tracking Velocimetry (3D-PTV) flow characterisation on collaborator cardiovascular devices, contributing to ISO 5840/17025-aligned test protocol development, and supervising interns and junior engineers on experimental methods.</p>
+                        <p>Part-time role alongside independent research. Flow characterisation of partner companies' cardiovascular devices by three-dimensional particle tracking velocimetry (3D-PTV); development of test protocols to ISO 5840 and ISO/IEC 17025; supervision of interns and junior engineers in experimental methods.</p>
                     </div>
                     <div class="timeline-item">
-                        <div class="year">2025 - 2026</div>
+                        <div class="year">2025 &ndash; 2026</div>
                         <h3>Certificate of Advanced Studies in Entrepreneurial Leadership in Technology Ventures</h3>
                         <div class="institution">ETH Zurich, Department of Management, Technology and Economics, Switzerland</div>
-                        <p>Advanced programme on founding and scaling deep-tech ventures: entrepreneurial strategy and team dynamics, marketing and sales, venture financing and due diligence, sustainable growth models, storytelling and personal branding, leadership development and principled negotiation for conflict handling.</p>
+                        <p>Advanced programme on founding and scaling deep-tech ventures: entrepreneurial strategy and team dynamics, marketing and sales, venture financing and due diligence, sustainable growth models, storytelling and personal branding, leadership development and principled negotiation for conflict resolution.</p>
                     </div>
                     <div class="timeline-item">
-                        <div class="year">2024 - 2027</div>
+                        <div class="year">2024 &ndash; 2027</div>
                         <h3>Scientific Collaborator &amp; Research Affiliate</h3>
                         <div class="institution">ETH Zurich, Swiss Data Science Center (SDSC), Switzerland</div>
-                        <p>Developed deep generative models for spatial resolution enhancement in biomedical imaging, in collaboration with two biology laboratories at École Polytechnique Fédérale de Lausanne (EPFL) on mouse brain lipid distribution analysis using mass spectrometry data. Focus has since shifted to deep generative super-resolution of blood flow fields governed by physics constraints. Alongside this, leading an independent line of research to develop an <i>in silico-in vitro</i> optimisation platform for next-generation prosthetic aortic valves.</p>
+                        <p>Developed deep generative models for spatial resolution enhancement in biomedical imaging, in collaboration with two biology laboratories at École Polytechnique Fédérale de Lausanne (EPFL) on mouse brain lipid distribution analysis using mass spectrometry data. The focus has since shifted to deep generative super-resolution of blood flow fields under physics constraints. Alongside this, leading an independent line of research to develop an <i>in silico</i> and <i>in vitro</i> optimisation platform for next-generation prosthetic aortic valves.</p>
                     </div>
                     <div class="timeline-item">
-                        <div class="year">2020 - 2024</div>
+                        <div class="year">2020 &ndash; 2024</div>
                         <h3>Postdoctoral Researcher</h3>
                         <div class="institution">University of Bern, ARTORG Center for Biomedical Engineering Research, Switzerland</div>
-                        <p>Head of computational haemodynamics sub-group (2021-2023), mentoring 5 postgraduate students. Developed high-fidelity fluid-structure interaction simulations for bioprosthetic valves as digital twins of cardiovascular physics. Research focused on correlating haemodynamic and biomechanical indicators with calcification propensity, characterising transition-to-turbulence downstream of prosthetic valves through spectral and modal analysis and investigating vorticity transport mechanisms. Coordinated collaborative research with ETH Zurich, Swiss Federal Laboratories for Materials Science and Technology and Università della Svizzera italiana.</p>
+                        <p>Head of the computational haemodynamics sub-group (2021&ndash;2023), mentoring five postgraduate students. Developed high-fidelity fluid-structure interaction simulations for bioprosthetic valves as digital twins of cardiovascular physics. Research covered the correlation of haemodynamic and biomechanical indicators with calcification propensity, the transition to turbulence downstream of prosthetic valves (spectral and modal analysis) and the mechanisms of vorticity transport. Coordinated collaborative research with ETH Zurich, the Swiss Federal Laboratories for Materials Science and Technology (Empa) and Università della Svizzera italiana.</p>
                     </div>
                     <div class="timeline-item">
-                        <div class="year">2015 - 2020</div>
+                        <div class="year">2015 &ndash; 2020</div>
                         <h3>Scientific Assistant &amp; Doctoral Candidate</h3>
                         <div class="institution">ETH Zurich, Institute of Environmental Engineering, Switzerland</div>
                         <p><strong>Degree:</strong> Doctor of Sciences (Dr sc. ETH Zurich) in Biomedical Flows and Engineering</p>
-                        <p><strong>Dissertation:</strong> <a class="ref-link" href="https://www.research-collection.ethz.ch/entities/publication/35ef5d09-e867-40d8-8f7b-41d0c9e19dff" target="_blank">Computational and experimental investigation of disturbed aortic flows - novel methods to assess flow abnormalities due to severe stenoses and prosthetic aortic valves</a></p>
-                        <p><strong>Examiners:</strong> Prof. R. Stocker (ETH Zurich), Dr M. Holzner (ETH Zurich/Eawag/WSL), Dr Ch. E. Frouzakis (ETH Zurich), Prof. U. Morbiducci (Politecnico di Torino)</p>
-                        <p><strong>Research:</strong> Turbulent transitions downstream of stenotic and transcatheter aortic valves. Combined high-resolution computational fluid dynamics (DNS, LES) with experimental techniques (3D-PTV at 2000 fps, 4D Flow MRI, pulse duplicator systems).</p>
+                        <p><strong>Dissertation:</strong> <a class="ref-link" href="https://www.research-collection.ethz.ch/entities/publication/35ef5d09-e867-40d8-8f7b-41d0c9e19dff" target="_blank">Computational and experimental investigation of disturbed aortic flows: novel methods to assess flow abnormalities due to severe stenoses and prosthetic aortic valves</a></p>
+                        <p><strong>Examiners:</strong> Prof. R. Stocker (ETH Zurich), Dr M. Holzner (ETH Zurich/Eawag/WSL), Dr C. E. Frouzakis (ETH Zurich), Prof. U. Morbiducci (Politecnico di Torino)</p>
+                        <p><strong>Research:</strong> Transition to turbulence downstream of stenotic and transcatheter aortic valves. Combined high-resolution computational fluid dynamics (DNS, LES) with experimental techniques (3D-PTV at 2000 fps, 4D Flow MRI, pulse duplicator systems).</p>
                     </div>
                     <div class="timeline-item">
                         <div class="year">2014</div>
                         <h3>Scientific Assistant</h3>
                         <div class="institution">University of Mons, Faculty of Engineering, Belgium</div>
-                        <p><strong>Salary award:</strong> Research position funded by the Halleux-Mirland endowment, awarded to outstanding engineering Master's graduates</p>
-                        <p><strong>Project:</strong> Computational and experimental study of flow-diverter stent filtration in aortic arch applications. Applied intracranial aneurysm methods to aortic flows using Particle Image Velocimetry (PIV) measurements and CFD simulations.</p>
+                        <p><strong>Salary award:</strong> Research position funded by the Halleux-Mirland endowment, awarded to outstanding engineering master's graduates</p>
+                        <p><strong>Project:</strong> Computational and experimental study of flow-diverter stent filtration in aortic arch applications. Methods developed for intracranial aneurysms applied to aortic flows, using particle image velocimetry (PIV) measurements and CFD simulations.</p>
                     </div>
                     <div class="timeline-item">
-                        <div class="year">2011 - 2013</div>
+                        <div class="year">2011 &ndash; 2013</div>
                         <h3>Master of Science in Mechanical Engineering</h3>
                         <div class="institution">University of Mons, Faculty of Engineering, Belgium</div>
-                        <p><strong>Degree (magna cum laude):</strong> Master of Science in Mechanical Engineering, specialisation in energy production systems</p>
+                        <p><strong>Degree (magna cum laude):</strong> Master of Science in Mechanical Engineering, specialisation in energy engineering</p>
                         <p><strong>Thesis:</strong> Intracranial aneurysm haemodynamics with flow-diverter stents using PIV measurements and COMSOL Multiphysics simulations.</p>
-                        <p><strong>Final year project:</strong> Design and study of the mechanical and hydraulic parts of a musical fountain, awarded the <span class="highlight">Caterpillar Inc. prize for creativity</span>.</p>
+                        <p><strong>Final-year project:</strong> Design and study of the mechanical and hydraulic parts of a musical fountain, awarded the <span class="highlight">Caterpillar Inc. prize for creativity</span>.</p>
                     </div>
                 </div>
             </div><!-- end .section-body -->
@@ -2653,8 +2671,8 @@
                     <div class="skill-category fade-in stagger-4">
                         <h3>Software &amp; languages</h3>
                         <ul>
-                            <li>Programming: Python, MATLAB, C++, FORTRAN</li>
-                            <li>CFD: <a class="ref-link" href="https://nek5000.mcs.anl.gov/" target="_blank">NEK5000 (DNS)</a>, <a class="ref-link" href="https://www.openfoam.com/" target="_blank">OpenFOAM (LES)</a></li>
+                            <li>Programming: Python, MATLAB, C++, Fortran</li>
+                            <li>CFD: <a class="ref-link" href="https://nek5000.mcs.anl.gov/" target="_blank">Nek5000 (DNS)</a>, <a class="ref-link" href="https://www.openfoam.com/" target="_blank">OpenFOAM (LES)</a></li>
                             <li>FEA: <a class="ref-link" href="https://mooseframework.inl.gov/" target="_blank">MOOSE framework</a></li>
                             <li>ML: PyTorch, TensorFlow, scikit-learn</li>
                             <li>Languages: French (native), Italian (native), English (C2), Dutch (B2), German (B1)</li>
