@@ -1,0 +1,640 @@
+{
+ "q12": [
+  {
+   "q": "Total shear stress",
+   "u": "(dimensionless)",
+   "lo": "0",
+   "hi": "0.2",
+   "stops": [
+    "#000094",
+    "#000eff",
+    "#0489fc",
+    "#0bfff5",
+    "#558d5f",
+    "#fafe09",
+    "#ff8601",
+    "#fd1200",
+    "#9c0204"
+   ]
+  }
+ ],
+ "q13": [
+  {
+   "q": "Pressure-gradient magnitude",
+   "u": "(dimensionless)",
+   "lo": "0",
+   "hi": "5",
+   "stops": [
+    "#1b09fb",
+    "#5936d6",
+    "#7353bc",
+    "#7d6b9f",
+    "#878787",
+    "#a19c73",
+    "#c0bb60",
+    "#ded947",
+    "#fafb17"
+   ]
+  }
+ ],
+ "q14": [
+  {
+   "q": "Norm of the convective term",
+   "u": "(dimensionless)",
+   "lo": "0",
+   "hi": "20",
+   "stops": [
+    "#1d0100",
+    "#660000",
+    "#b50000",
+    "#ee0900",
+    "#ff5800",
+    "#ffa800",
+    "#ffe71c",
+    "#fffe6c",
+    "#fffee3"
+   ]
+  },
+  {
+   "q": "Norm of the viscous term",
+   "u": "(dimensionless)",
+   "lo": "0",
+   "hi": "1.5",
+   "stops": [
+    "#060a5e",
+    "#244a84",
+    "#4d8aaa",
+    "#96d3e1",
+    "#f9f5e8",
+    "#eda883",
+    "#c8523b",
+    "#911419",
+    "#601033"
+   ]
+  }
+ ],
+ "q18": [
+  {
+   "q": "Velocity magnitude",
+   "u": "m/s",
+   "lo": "0",
+   "hi": "2",
+   "stops": [
+    "#3e3fcd",
+    "#030461",
+    "#02cfe2",
+    "#00ac58",
+    "#7fc000",
+    "#ffc700",
+    "#e24f01",
+    "#6f0303",
+    "#d24443"
+   ]
+  }
+ ],
+ "q20": [
+  {
+   "q": "Time-averaged wall shear stress",
+   "u": "Pa",
+   "lo": "0",
+   "hi": "4",
+   "stops": [
+    "#000018",
+    "#0000cc",
+    "#0085fe",
+    "#01ffc1",
+    "#01fe03",
+    "#b3ff00",
+    "#ff9501",
+    "#fb0023",
+    "#e300e3"
+   ]
+  },
+  {
+   "q": "Oscillatory shear index",
+   "u": "",
+   "lo": "0",
+   "hi": "0.5",
+   "stops": [
+    "#bcdaf4",
+    "#388dce",
+    "#135089",
+    "#135b36",
+    "#308027",
+    "#90b661",
+    "#e7bf82",
+    "#c7694d",
+    "#770e08"
+   ]
+  },
+  {
+   "q": "Topological shear variation index",
+   "u": "1/m",
+   "lo": "0",
+   "hi": "750",
+   "stops": [
+    "#1b045f",
+    "#0e40af",
+    "#088fc9",
+    "#53e9dd",
+    "#f9fff5",
+    "#f0d152",
+    "#db8027",
+    "#b72911",
+    "#4c0116"
+   ]
+  },
+  {
+   "q": "Relative residence time",
+   "u": "s",
+   "lo": "0",
+   "hi": "0.05",
+   "stops": [
+    "#00009e",
+    "#0018ff",
+    "#0092ff",
+    "#0bfff3",
+    "#87ff79",
+    "#fffc00",
+    "#fe8400",
+    "#fe0a00",
+    "#900000"
+   ]
+  },
+  {
+   "q": "Von Mises stress",
+   "u": "kPa",
+   "lo": "5",
+   "hi": "20",
+   "stops": [
+    "#3e3fcd",
+    "#030461",
+    "#01d0e2",
+    "#00ad5b",
+    "#7ebf00",
+    "#ffc800",
+    "#e55000",
+    "#6e0202",
+    "#cf4342"
+   ]
+  },
+  {
+   "q": "Scalar strain",
+   "u": "",
+   "lo": "1.5",
+   "hi": "3",
+   "stops": [
+    "#f0f0f0",
+    "#d3d3d3",
+    "#b5b5b5",
+    "#989898",
+    "#7a7a7a",
+    "#5c5c5c",
+    "#3f3f3f",
+    "#222222",
+    "#040404"
+   ]
+  }
+ ],
+ "q21": [
+  {
+   "q": "Velocity magnitude (MRI and OpenFOAM)",
+   "u": "m/s",
+   "lo": "0",
+   "hi": "0.3",
+   "stops": [
+    "#1d2a63",
+    "#2c5d8f",
+    "#4b94b0",
+    "#a6d3dd",
+    "#f4f0ea",
+    "#ebc29e",
+    "#cf7f55",
+    "#a53b2b",
+    "#5c0f1e"
+   ]
+  }
+ ],
+ "q29": [
+  {
+   "q": "Calcification risk cluster",
+   "u": "",
+   "cats": [
+    [
+     "low",
+     "#2aa85a"
+    ],
+    [
+     "medium-low",
+     "#9b4fb4"
+    ],
+    [
+     "medium-high",
+     "#f0a020"
+    ],
+    [
+     "high",
+     "#e5493a"
+    ]
+   ]
+  }
+ ],
+ "q30": [
+  {
+   "q": "Velocity magnitude",
+   "u": "m/s",
+   "lo": "0",
+   "hi": "2",
+   "stops": [
+    "#3d3dca",
+    "#01015e",
+    "#00d0e1",
+    "#00ab56",
+    "#83c100",
+    "#ffc900",
+    "#e34f00",
+    "#700303",
+    "#d34545"
+   ]
+  }
+ ],
+ "q31": [
+  {
+   "q": "Velocity magnitude",
+   "u": "(normalised)",
+   "lo": "0",
+   "hi": "1",
+   "stops": [
+    "#3d3dca",
+    "#030361",
+    "#00d0e1",
+    "#00ab56",
+    "#83c100",
+    "#ffc900",
+    "#e34f00",
+    "#700303",
+    "#d04242"
+   ]
+  }
+ ],
+ "q34": [
+  {
+   "q": "Trajectory speed",
+   "u": "m/s",
+   "lo": "0",
+   "hi": "1.5",
+   "stops": [
+    "#351e58",
+    "#4773eb",
+    "#25c0e7",
+    "#35f394",
+    "#a4fc3c",
+    "#ebd339",
+    "#fc8725",
+    "#d83706",
+    "#880802"
+   ]
+  }
+ ],
+ "q09": [
+  {
+   "q": "Velocity-gradient magnitude ‖∇v‖",
+   "u": "",
+   "lo": "0",
+   "hi": "50",
+   "stops": [
+    "#ededed",
+    "#cbcbcb",
+    "#b3b3b3",
+    "#919191",
+    "#777777",
+    "#565658",
+    "#363636",
+    "#1f1f1f",
+    "#000000"
+   ]
+  }
+ ],
+ "q15": [
+  {
+   "q": "Velocity magnitude",
+   "u": "m/s",
+   "lo": "0",
+   "hi": "2",
+   "stops": [
+    "#3e3fcd",
+    "#030461",
+    "#02cfe2",
+    "#00ac58",
+    "#7fc000",
+    "#ffc700",
+    "#e24f01",
+    "#6f0303",
+    "#d24443"
+   ]
+  },
+  {
+   "q": "Vortical structures (λ2 < 0)",
+   "u": "",
+   "cats": [
+    [
+     "vortex cores",
+     "#6b0f12"
+    ]
+   ]
+  }
+ ],
+ "q16": [
+  {
+   "q": "Helical structures",
+   "u": "",
+   "cats": [
+    [
+     "positive helicity",
+     "#e2231a"
+    ],
+    [
+     "negative helicity",
+     "#1f2fd8"
+    ]
+   ]
+  }
+ ],
+ "q22": [
+  {
+   "q": "Vorticity magnitude",
+   "u": "1/s",
+   "lo": "1,200",
+   "mid": "2,100",
+   "hi": "4,000",
+   "stops": [
+    "#ffd400",
+    "#ffd400",
+    "#ffd400",
+    "#e02010",
+    "#e02010",
+    "#e02010",
+    "#e02010",
+    "#e02010",
+    "#e02010"
+   ]
+  }
+ ],
+ "q24": [
+  {
+   "q": "Strain-based finite-time Lyapunov exponent",
+   "u": "1/s",
+   "lo": "100",
+   "hi": "7,500",
+   "stops": [
+    "#02d0da",
+    "#02b2d3",
+    "#0267d7",
+    "#0227de",
+    "#010287",
+    "#e62b02",
+    "#e76f03",
+    "#e7b203",
+    "#ebef06"
+   ]
+  }
+ ],
+ "q25": [
+  {
+   "q": "Wall shear stress magnitude",
+   "u": "Pa",
+   "lo": "0",
+   "hi": "1",
+   "stops": [
+    "#00011c",
+    "#0001d2",
+    "#0085fe",
+    "#00fec2",
+    "#01ff04",
+    "#b7ff00",
+    "#fe9301",
+    "#fa0121",
+    "#e500e5"
+   ]
+  }
+ ],
+ "q26": [
+  {
+   "q": "Fluorescence density, two-photon tomography (left)",
+   "u": "",
+   "lo": "0",
+   "hi": "0.5",
+   "stops": [
+    "#0a0303",
+    "#521311",
+    "#911413",
+    "#d70001",
+    "#e53f00",
+    "#e47300",
+    "#e5bd00",
+    "#e9e82a",
+    "#f9fad4"
+   ]
+  },
+  {
+   "q": "SM 42:2 intensity, MALDI imaging (right)",
+   "u": "",
+   "lo": "0",
+   "hi": "0.15",
+   "stops": [
+    "#b91827",
+    "#de624d",
+    "#ef9c7d",
+    "#f4bda3",
+    "#d9d9d9",
+    "#aec6fb",
+    "#8faefd",
+    "#617fe9",
+    "#3f4dbc"
+   ]
+  }
+ ],
+ "q37": [
+  {
+   "q": "Velocity magnitude",
+   "u": "mm/s",
+   "lo": "0",
+   "hi": "1",
+   "stops": [
+    "#00007f",
+    "#0000ff",
+    "#007fff",
+    "#00ffff",
+    "#7fff7f",
+    "#ffff00",
+    "#ff7f00",
+    "#ff0000",
+    "#7f0000"
+   ]
+  }
+ ],
+ "q38": [
+  {
+   "q": "Velocity magnitude",
+   "u": "(dimensionless)",
+   "lo": "0",
+   "hi": "1.5",
+   "stops": [
+    "#161616",
+    "#4d4d4d",
+    "#858585",
+    "#bcbcbc",
+    "#f4f2f1",
+    "#f1c6b2",
+    "#df876c",
+    "#bf4843",
+    "#76091d"
+   ]
+  },
+  {
+   "q": "Negative local normalised helicity (−0.5)",
+   "u": "",
+   "cats": [
+    [
+     "left-handed helical flow",
+     "#4b4fd6"
+    ]
+   ]
+  }
+ ],
+ "q39": [
+  {
+   "q": "Iso-surfaces and vectors",
+   "u": "",
+   "cats": [
+    [
+     "coherent vortices (Q > 0)",
+     "#d9cf55"
+    ],
+    [
+     "right-handed helical flow",
+     "#d42525"
+    ],
+    [
+     "left-handed helical flow",
+     "#2b2bd0"
+    ],
+    [
+     "velocity vectors",
+     "#9cc89c"
+    ]
+   ]
+  }
+ ],
+ "q42": [
+  {
+   "q": "Velocity magnitude",
+   "u": "m/s",
+   "lo": "0",
+   "hi": "1.4 to 2.0",
+   "stops": [
+    "#feeede",
+    "#ffb36b",
+    "#ff7e05",
+    "#e14401",
+    "#b60b00",
+    "#8b0000",
+    "#5e0000",
+    "#310100",
+    "#0a0000"
+   ]
+  },
+  {
+   "q": "Wall shear stress magnitude",
+   "u": "Pa",
+   "lo": "0",
+   "hi": "1",
+   "stops": [
+    "#010019",
+    "#0100cd",
+    "#0182ff",
+    "#00ffc8",
+    "#01ff03",
+    "#b5fe02",
+    "#ff9601",
+    "#fb001f",
+    "#e501df"
+   ]
+  }
+ ],
+ "q43": [
+  {
+   "q": "Mean kinetic energy (left)",
+   "u": "",
+   "lo": "low",
+   "hi": "high",
+   "stops": [
+    "#171b81",
+    "#3862be",
+    "#54a8e8",
+    "#93daee",
+    "#e4f0c4",
+    "#f3c573",
+    "#e58e46",
+    "#c75428",
+    "#9c1f20"
+   ]
+  },
+  {
+   "q": "Fluctuating kinetic energy (right)",
+   "u": "",
+   "lo": "low",
+   "hi": "high",
+   "stops": [
+    "#fbfbd8",
+    "#ecec41",
+    "#e6be00",
+    "#e67a00",
+    "#e63500",
+    "#d60000",
+    "#920000",
+    "#4d0000",
+    "#090000"
+   ]
+  }
+ ],
+ "q19v": [
+  {
+   "q": "Kinetic-energy anisotropy intensity",
+   "u": "%",
+   "lo": "0",
+   "hi": "40",
+   "stops": [
+    "#000000",
+    "#3d0000",
+    "#7a0000",
+    "#b80000",
+    "#f50a00",
+    "#ff4800",
+    "#ff8700",
+    "#ffc500",
+    "#ffff3c",
+    "#ffffff"
+   ]
+  }
+ ],
+ "q19s": [
+  {
+   "q": "Standard deviation of the anisotropy intensity over systole",
+   "u": "%",
+   "lo": "0",
+   "hi": "15",
+   "stops": [
+    "#ff1d00",
+    "#ffd200",
+    "#72ff00",
+    "#00ff48",
+    "#00fcff",
+    "#0048ff",
+    "#7200ff",
+    "#ff00d2",
+    "#ff001e"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery | Dr Pascal Corso | A scientific journey, 2012-2027</title>
+    <meta name="description" content="Gallery of simulations, flow measurements and design studies by Dr Pascal Corso, from the University of Mons and ETH Zurich to the University of Bern, the Swiss Data Science Center and Hi-D Imaging.">
+    <meta name="author" content="Pascal Corso">
+    <meta name="theme-color" content="#0b141c">
+    <link rel="canonical" href="https://pascal-corso.github.io/gallery/">
+    <meta property="og:title" content="Gallery | Dr Pascal Corso">
+    <meta property="og:description" content="A scientific journey in 36 renderings: cardiovascular flows, prosthetic heart valves and experimental fluid mechanics, 2012-2027.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://pascal-corso.github.io/gallery/">
+    <meta property="og:image" content="https://pascal-corso.github.io/gallery/media/full/q28.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sacramento&display=swap" rel="stylesheet">
+
+    <!-- Theme before first paint: the gallery opens dark unless the visitor chose light here -->
+    <script>
+        (function () {
+            var t = 'dark';
+            try { var s = localStorage.getItem('gallery-theme'); if (s === 'light' || s === 'dark') t = s; } catch (e) {}
+            document.documentElement.setAttribute('data-theme', t);
+        })();
+    </script>
+
+    <style>
+        /* ══════════════════════════════════════════════════════════════
+           1. TOKENS (shared names with the portfolio)
+           ══════════════════════════════════════════════════════════════ */
+        :root {
+            --primary: #1a4d6d;
+            --secondary: #2d6a8e;
+            --accent: #E6B800;
+            --accent-text: #8a6a00;
+            --font-body: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            --font-name: 'Sacramento', 'Brush Script MT', cursive;
+            --radius-md: 9px;
+            --radius-pill: 999px;
+            --gutter: clamp(1.25rem, 0.8rem + 2.2vw, 3rem);
+            --row: 250px;
+            --gap: 22px;
+            --ease: cubic-bezier(.2, .7, .2, 1);
+
+            /* light walls */
+            color-scheme: light;
+            --wall: #f2f4f6;
+            --wall-2: #e7ecf0;
+            --ink: #1d1d1f;
+            --ink-soft: #2c2c2e;
+            --muted: #5c6a75;
+            --hair: rgba(29, 77, 109, 0.14);
+            --frame-line: rgba(16, 42, 67, 0.10);
+            --frame-shadow: 0 1px 2px rgba(16, 42, 67, .08), 0 12px 28px rgba(16, 42, 67, .12);
+            --frame-shadow-hover: 0 2px 6px rgba(16, 42, 67, .10), 0 22px 46px rgba(16, 42, 67, .18);
+            --chip-bg: rgba(26, 77, 109, 0.06);
+            --bar-bg: rgba(242, 244, 246, 0.86);
+            --light-pool: rgba(255, 255, 255, 0.85);
+            --overlay: #f2f4f6;
+            --grain-opacity: .035;
+            --chalk: #3b4249;
+        }
+
+        [data-theme="dark"] {
+            color-scheme: dark;
+            --accent-text: #E6B800;
+            --wall: #0b141c;
+            --wall-2: #0e1b26;
+            --ink: #e9eef2;
+            --ink-soft: #c8d3db;
+            --muted: #8fa1ae;
+            --hair: rgba(159, 189, 209, 0.14);
+            --frame-line: rgba(255, 255, 255, 0.07);
+            --frame-shadow: 0 2px 4px rgba(0, 0, 0, .35), 0 18px 40px rgba(0, 0, 0, .45);
+            --frame-shadow-hover: 0 3px 8px rgba(0, 0, 0, .40), 0 28px 60px rgba(0, 0, 0, .55);
+            --chip-bg: rgba(159, 189, 209, 0.07);
+            --bar-bg: rgba(11, 20, 28, 0.82);
+            --light-pool: rgba(127, 179, 213, 0.07);
+            --overlay: #070c11;
+            --grain-opacity: .05;
+            --chalk: #eeece4;
+        }
+
+        /* ══════════════════════════════════════════════════════════════
+           2. BASE
+           ══════════════════════════════════════════════════════════════ */
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+        body {
+            font-family: var(--font-body);
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--ink);
+            background: var(--wall);
+            -webkit-font-smoothing: antialiased;
+            transition: background-color .4s ease, color .4s ease;
+        }
+        body.locked { overflow: hidden; }
+        img, video { display: block; max-width: 100%; }
+        a { color: inherit; }
+        :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+        .grain {
+            position: fixed; inset: 0; pointer-events: none; z-index: 1;
+            opacity: var(--grain-opacity);
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        }
+        .skip-link {
+            position: absolute; left: 1rem; top: -3rem; z-index: 50;
+            background: var(--accent); color: #1d1d1f; padding: .5rem .9rem; border-radius: 6px;
+            text-decoration: none; font-size: .85rem; transition: top .2s ease;
+        }
+        .skip-link:focus { top: 1rem; }
+
+        /* ══════════════════════════════════════════════════════════════
+           3. TOP BAR
+           ══════════════════════════════════════════════════════════════ */
+        .topbar {
+            position: sticky; top: 0; z-index: 20;
+            display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+            padding: .85rem var(--gutter);
+            background: var(--bar-bg);
+            backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--hair);
+        }
+        .back {
+            display: inline-flex; align-items: center; gap: .55rem;
+            text-decoration: none; font-size: .82rem; letter-spacing: .08em; text-transform: uppercase;
+            color: var(--muted); transition: color .25s ease;
+        }
+        .back svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; transition: transform .25s var(--ease); }
+        .back:hover { color: var(--ink); }
+        .back:hover svg { transform: translateX(-3px); }
+        .signature { font-family: var(--font-name); font-size: 1.9rem; line-height: 1; color: var(--ink); text-decoration: none; }
+        .theme-toggle {
+            width: 40px; height: 40px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            background: transparent; color: var(--ink-soft); cursor: pointer;
+            border: 1px solid var(--hair);
+            transition: border-color .25s ease, transform .25s ease;
+        }
+        .theme-toggle:hover { border-color: var(--accent); transform: scale(1.05); }
+        .theme-toggle svg { width: 18px; height: 18px; fill: currentColor; }
+        .theme-toggle .icon-moon { display: none; }
+        [data-theme="light"] .theme-toggle .icon-moon { display: block; }
+        [data-theme="light"] .theme-toggle .icon-sun { display: none; }
+
+        /* ══════════════════════════════════════════════════════════════
+           4. INTRODUCTION
+           ══════════════════════════════════════════════════════════════ */
+        .intro {
+            position: relative; z-index: 2;
+            max-width: 1440px; margin: 0 auto;
+            padding: clamp(3.5rem, 2rem + 6vw, 7.5rem) var(--gutter) clamp(2.5rem, 1.6rem + 3vw, 4rem);
+            display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 2rem 4rem; align-items: end;
+        }
+        .overline {
+            font-size: .74rem; letter-spacing: .22em; text-transform: uppercase; color: var(--muted);
+        }
+        .intro h1 {
+            margin-top: 1.1rem;
+            font-weight: 200; letter-spacing: -.025em; line-height: 1.02;
+            font-size: clamp(2.6rem, 1.6rem + 4.4vw, 5.6rem);
+        }
+        .intro h1 em { font-style: normal; color: var(--accent-text); }
+        .rule { width: 56px; height: 1px; background: var(--accent); margin: 1.8rem 0 0; }
+        .lede { color: var(--ink-soft); font-size: clamp(1rem, .96rem + .25vw, 1.12rem); font-weight: 300; max-width: 40ch; }
+        .facts { display: flex; gap: 2.2rem; margin-top: 1.6rem; flex-wrap: wrap; }
+        .facts div { display: flex; flex-direction: column; }
+        .facts b { font-weight: 200; font-size: 2rem; line-height: 1.1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+        .facts span { font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+
+        /* Floor plan: filters and room index */
+        .floorplan {
+            position: relative; z-index: 2;
+            max-width: 1440px; margin: 0 auto; padding: 0 var(--gutter);
+            display: flex; justify-content: space-between; align-items: center; gap: 1.2rem 2rem; flex-wrap: wrap;
+        }
+        .floorplan-inner { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 1.2rem 2rem; flex-wrap: wrap;
+            padding: 1.1rem 0; border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); }
+        .filters { display: inline-flex; gap: .35rem; padding: .3rem; border-radius: var(--radius-pill); background: var(--chip-bg); }
+        .filters button {
+            font: inherit; font-size: .8rem; letter-spacing: .06em;
+            padding: .42rem 1rem; border-radius: var(--radius-pill); border: 0; cursor: pointer;
+            background: transparent; color: var(--muted); transition: background-color .25s ease, color .25s ease;
+        }
+        .filters button:hover { color: var(--ink); }
+        .filters button[aria-pressed="true"] { background: var(--ink); color: var(--wall); }
+        .filters small { opacity: .65; margin-left: .3rem; font-variant-numeric: tabular-nums; }
+        .rooms-index { list-style: none; display: flex; gap: .3rem 1.4rem; flex-wrap: wrap; }
+        .rooms-index a {
+            display: inline-flex; align-items: baseline; gap: .45rem;
+            text-decoration: none; font-size: .82rem; color: var(--muted); transition: color .2s ease;
+        }
+        .rooms-index a span { font-size: .7rem; letter-spacing: .12em; color: var(--accent-text); }
+        .rooms-index a:hover { color: var(--ink); }
+
+        /* ══════════════════════════════════════════════════════════════
+           5. ROOMS AND WALLS
+           ══════════════════════════════════════════════════════════════ */
+        main { position: relative; z-index: 2; }
+        .room {
+            position: relative;
+            max-width: 1440px; margin: 0 auto;
+            padding: clamp(3.5rem, 2.2rem + 4vw, 6.5rem) var(--gutter) 0;
+            display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 3.2rem;
+            scroll-margin-top: 4rem;
+        }
+        /* a soft pool of light over each wall, as in a hung room */
+        .room::before {
+            content: ""; position: absolute; z-index: -1; pointer-events: none;
+            left: 50%; top: 0; width: min(1200px, 90vw); height: 520px; transform: translateX(-40%);
+            background: radial-gradient(ellipse at 50% 0%, var(--light-pool), transparent 70%);
+        }
+        .plaque { position: sticky; top: 6rem; align-self: start; }
+        .numeral { display: block; height: 118px; margin-left: -8px; color: var(--chalk); }
+        .numeral svg { height: 100%; width: auto; overflow: visible; }
+        .numeral .dust { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; opacity: .06; filter: url(#chalk-dust); }
+        .numeral .pass { opacity: .55; }
+        .numeral .stroke { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; filter: url(#chalk); }
+        .js .numeral .stroke, .js .numeral .dust { stroke-dasharray: 1; stroke-dashoffset: 1; }
+        .js .room.drawn .numeral .stroke, .js .room.drawn .numeral .dust { animation: chalk-draw .62s cubic-bezier(.4,.1,.3,1) forwards; animation-delay: var(--d); }
+        @keyframes chalk-draw { to { stroke-dashoffset: 0; } }
+        .plaque .overline { margin-top: 1.1rem; }
+        .plaque h2 { margin-top: .45rem; font-weight: 300; font-size: 1.55rem; line-height: 1.2; letter-spacing: -.01em; }
+        .place { margin-top: .4rem; font-size: .88rem; color: var(--ink-soft); }
+        .walltext { margin-top: 1.1rem; padding-top: 1.1rem; border-top: 1px solid var(--hair); font-size: .86rem; line-height: 1.65; color: var(--muted); font-weight: 300; }
+        .count { margin-top: .9rem; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+
+        /* Justified wall: every row fills the width; each piece keeps its own proportions */
+        .wall { display: flex; flex-wrap: wrap; gap: calc(var(--gap) * 1.6) var(--gap); align-content: flex-start; }
+        .wall-end { flex-grow: 1000000; height: 0; }
+        .piece {
+            position: relative; display: flex; flex-direction: column;
+            flex-grow: calc(var(--ar) * 100);
+            flex-basis: calc(var(--ar) * var(--row));
+            max-width: calc(var(--ar) * var(--row) * 1.75);
+            text-decoration: none; color: inherit; cursor: zoom-in;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .piece[hidden] { display: none; }
+        .frame {
+            position: relative; display: block; overflow: hidden;
+            aspect-ratio: var(--ar);
+            border-radius: 2px;
+            background: #fff;
+            box-shadow: var(--frame-shadow);
+            outline: 1px solid var(--frame-line); outline-offset: 0;
+            transition: transform .5s var(--ease), box-shadow .5s var(--ease);
+        }
+        .frame img, .frame video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+        .piece.free .frame { background: transparent; box-shadow: none; outline: 0; border-radius: 0; }
+        .piece.free .frame img { filter: drop-shadow(0 10px 18px rgba(0, 0, 0, .35)); }
+        [data-theme="light"] .piece.free .frame img { filter: drop-shadow(0 8px 14px rgba(16, 42, 67, .16)); }
+        .piece.free:hover .frame, .piece.free:focus-visible .frame { box-shadow: none; }
+        .piece.free .frame::after { display: none; }
+        .frame video { opacity: 0; transition: opacity .35s ease; }
+        .piece.playing .frame video { opacity: 1; }
+        .frame::after {  /* hairline gold edge on hover */
+            content: ""; position: absolute; inset: 0; pointer-events: none;
+            box-shadow: inset 0 0 0 1px rgba(230, 184, 0, 0); transition: box-shadow .35s ease;
+        }
+        .piece:hover .frame, .piece:focus-visible .frame { transform: translateY(-4px); box-shadow: var(--frame-shadow-hover); }
+        .piece:hover .frame::after, .piece:focus-visible .frame::after { box-shadow: inset 0 0 0 1px rgba(230, 184, 0, .85); }
+        .piece:focus-visible { outline: none; }
+        .badge {
+            position: absolute; left: 10px; bottom: 10px; z-index: 2;
+            display: inline-flex; align-items: center; gap: .35rem;
+            padding: .22rem .55rem .22rem .45rem; border-radius: var(--radius-pill);
+            font-size: .68rem; letter-spacing: .06em; font-variant-numeric: tabular-nums;
+            color: #fff; background: rgba(8, 14, 20, .62); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+            transition: opacity .3s ease;
+        }
+        .badge svg { width: 9px; height: 9px; fill: var(--accent); }
+        .piece.playing .badge { opacity: 0; }
+
+        .label {
+            display: flex; align-items: baseline; gap: .5rem;
+            margin-top: .75rem; min-width: 0;
+            font-size: .78rem; line-height: 1.35;
+        }
+        .label .no { font-size: .66rem; letter-spacing: .1em; color: var(--accent-text); font-variant-numeric: tabular-nums; }
+        .label .t { flex: 1; min-width: 0; color: var(--ink-soft); overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+        .label .y { color: var(--muted); font-variant-numeric: tabular-nums; }
+        .piece { container-type: inline-size; }
+        @container (max-width: 170px) {
+            .label { gap: .35rem; font-size: .72rem; }
+            .label .y { display: none; }
+        }
+
+        /* ══════════════════════════════════════════════════════════════
+           6. VIEWER (lightbox)
+           ══════════════════════════════════════════════════════════════ */
+        .viewer {
+            position: fixed; inset: 0; z-index: 100;
+            display: grid; grid-template-columns: minmax(0, 1fr) 340px; grid-template-rows: minmax(0, 1fr);
+            background: var(--overlay);
+            opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility 0s linear .35s;
+        }
+        .viewer.open { opacity: 1; visibility: visible; transition: opacity .35s ease; }
+        .stage { position: relative; display: flex; align-items: center; justify-content: center; padding: 4.5rem 5rem; min-height: 0; }
+        .stage figure { position: relative; max-width: 100%; max-height: 100%; display: flex; }
+        .stage img, .stage video {
+            max-width: 100%; max-height: calc(100vh - 9rem); width: auto; height: auto;
+            background: #fff; box-shadow: 0 30px 80px rgba(0, 0, 0, .45); border-radius: 2px;
+            transform: scale(.985); opacity: 0; transition: transform .5s var(--ease), opacity .4s ease;
+        }
+        .stage .ready { transform: none; opacity: 1; }
+        .spinner {
+            position: absolute; width: 28px; height: 28px; border-radius: 50%;
+            border: 1px solid var(--hair); border-top-color: var(--accent);
+            animation: spin .9s linear infinite; opacity: 0; transition: opacity .2s ease;
+        }
+        .viewer.loading .spinner { opacity: 1; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .caption {
+            display: flex; flex-direction: column; justify-content: flex-start;
+            padding: 4.5rem 2.6rem 3rem 2.2rem; border-left: 1px solid var(--hair); overflow-y: auto;
+        }
+        .caption > :first-child { margin-top: auto; }
+        .caption > :last-child { margin-bottom: auto; }
+        .caption .counter { font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); font-variant-numeric: tabular-nums; }
+        .caption .counter b { color: var(--accent-text); font-weight: 400; }
+        .caption h3 { margin-top: .9rem; font-weight: 300; font-size: 1.6rem; line-height: 1.2; letter-spacing: -.01em; color: var(--ink); }
+        .caption p.desc { margin-top: 1rem; font-size: .92rem; line-height: 1.7; font-weight: 300; color: var(--ink-soft); }
+        .caption dl { margin-top: 1.6rem; padding-top: 1.2rem; border-top: 1px solid var(--hair); display: grid; grid-template-columns: auto 1fr; gap: .55rem 1.2rem; font-size: .82rem; }
+        .legend { margin-top: 1.4rem; padding-top: 1.1rem; border-top: 1px solid var(--hair); display: grid; gap: 1rem; }
+        .legend:empty { display: none; }
+        .legend .lq { font-size: .78rem; color: var(--ink-soft); }
+        .legend .lq span { color: var(--muted); }
+        .legend .bar { height: 9px; border-radius: 2px; margin-top: .45rem; box-shadow: inset 0 0 0 1px rgba(127, 127, 127, .18); }
+        .legend .ticks { display: flex; justify-content: space-between; margin-top: .3rem; font-size: .7rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+        .legend .cats { display: flex; flex-wrap: wrap; gap: .35rem .9rem; margin-top: .45rem; font-size: .74rem; color: var(--muted); }
+        .legend .cats i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: .4rem; vertical-align: -1px; }
+        .stage .free { background: transparent !important; box-shadow: none !important; filter: drop-shadow(0 18px 40px rgba(0,0,0,.45)); }
+        .caption dt { font-size: .68rem; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); padding-top: .15rem; }
+        .caption dd { color: var(--ink-soft); }
+        .caption dd a { color: inherit; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; overflow-wrap: anywhere; }
+        .caption dd a:hover { color: var(--accent-text); }
+        .caption .hint { margin-top: 2rem; font-size: .72rem; color: var(--muted); letter-spacing: .04em; }
+        .caption .hint kbd { font: inherit; padding: .05rem .4rem; border: 1px solid var(--hair); border-radius: 4px; }
+
+        .vbtn {
+            position: absolute; z-index: 3;
+            width: 46px; height: 46px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            background: transparent; color: var(--ink); cursor: pointer;
+            border: 1px solid var(--hair);
+            transition: border-color .25s ease, background-color .25s ease, transform .25s ease;
+        }
+        .vbtn:hover { border-color: var(--accent); background: var(--chip-bg); }
+        .vbtn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+        .vbtn.close { top: 1.2rem; right: 1.2rem; position: fixed; }
+        .vbtn.prev { left: 1.2rem; top: 50%; transform: translateY(-50%); }
+        .vbtn.next { right: 1.2rem; top: 50%; transform: translateY(-50%); }
+        .vbtn.prev:hover { transform: translate(-2px, -50%); }
+        .vbtn.next:hover { transform: translate(2px, -50%); }
+
+        /* ══════════════════════════════════════════════════════════════
+           7. FOOTER
+           ══════════════════════════════════════════════════════════════ */
+        footer {
+            position: relative; z-index: 2;
+            max-width: 1440px; margin: clamp(4rem, 3rem + 4vw, 7rem) auto 0;
+            padding: 2rem var(--gutter) 3rem;
+            display: flex; justify-content: space-between; gap: 1rem 2rem; flex-wrap: wrap;
+            border-top: 1px solid var(--hair);
+            font-size: .78rem; color: var(--muted);
+        }
+        footer a { text-decoration: none; border-bottom: 1px solid var(--hair); transition: border-color .2s ease, color .2s ease; }
+        footer a:hover { color: var(--ink); border-color: var(--accent); }
+
+        /* ══════════════════════════════════════════════════════════════
+           8. RESPONSIVE AND ACCESSIBILITY
+           ══════════════════════════════════════════════════════════════ */
+        @media (max-width: 1100px) {
+            .room { grid-template-columns: 1fr; gap: 2rem; }
+            .plaque { position: static; display: grid; grid-template-columns: auto 1fr; column-gap: 1.6rem; align-items: start; }
+            .plaque .numeral { grid-row: span 5; height: 96px; }
+            .plaque .overline { margin-top: .2rem; }
+            .walltext { max-width: 70ch; }
+        }
+        @media (max-width: 900px) {
+            .intro { grid-template-columns: 1fr; align-items: start; }
+            .viewer { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; }
+            .stage { padding: 4.2rem 1rem 1rem; }
+            .stage img, .stage video { max-height: calc(100vh - 17rem); }
+            .caption { border-left: 0; border-top: 1px solid var(--hair); padding: 1.1rem 1.4rem 1.4rem; max-height: 40vh; justify-content: flex-start; }
+            .caption h3 { font-size: 1.25rem; margin-top: .5rem; }
+            .caption p.desc { font-size: .88rem; margin-top: .6rem; }
+            .caption dl { margin-top: 1rem; padding-top: .9rem; }
+            .caption .hint { display: none; }
+            .vbtn.prev, .vbtn.next { position: fixed; top: 1.2rem; transform: none; width: 46px; height: 46px; }
+            .vbtn.prev { left: 1.2rem; }
+            .vbtn.next { left: auto; right: 4.6rem; }
+            .vbtn.prev:hover, .vbtn.next:hover { transform: none; }
+        }
+        @media (max-width: 640px) {
+            :root { --row: 150px; --gap: 14px; }
+            .signature { font-size: 1.6rem; }
+            .back span { display: none; }
+            .rooms-index { display: none; }
+            .floorplan-inner { justify-content: center; }
+            .label { font-size: .72rem; margin-top: .55rem; }
+            .label .y { display: none; }
+            .plaque { display: block; }
+            .plaque .numeral { height: 80px; }
+            .plaque .overline { margin-top: .8rem; }
+            .badge { left: 7px; bottom: 7px; font-size: .62rem; padding: .16rem .45rem .16rem .38rem; }
+        }
+        @media (hover: none) {
+            .piece:hover .frame { transform: none; box-shadow: var(--frame-shadow); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+        }
+        @media print {
+            .topbar, .floorplan, .viewer, .grain { display: none !important; }
+            body { background: #fff; color: #000; }
+        }
+    </style>
+</head>
+<body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+        <defs>
+            <!-- chalk: a ragged edge (displacement) and a dry, broken stroke (noise mask) -->
+            <filter id="chalk" filterUnits="userSpaceOnUse" x="-20" y="-10" width="260" height="120">
+                <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="7" result="warp"/>
+                <feDisplacementMap in="SourceGraphic" in2="warp" scale="3.6" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+                <feTurbulence type="fractalNoise" baseFrequency="2.1" numOctaves="2" seed="3" result="grain"/>
+                <feColorMatrix in="grain" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -3.1 2.35" result="holes"/>
+                <feComposite in="rough" in2="holes" operator="in"/>
+            </filter>
+            <filter id="chalk-dust" filterUnits="userSpaceOnUse" x="-30" y="-20" width="280" height="140">
+                <feTurbulence type="fractalNoise" baseFrequency="0.5" numOctaves="2" seed="11" result="n"/>
+                <feDisplacementMap in="SourceGraphic" in2="n" scale="7" result="d"/>
+                <feGaussianBlur in="d" stdDeviation="1.1"/>
+            </filter>
+        </defs>
+    </svg>
+    <a class="skip-link" href="#mons">Skip to the first room</a>
+    <div class="grain" aria-hidden="true"></div>
+
+    <div class="topbar">
+        <a class="back" href="../index.html" aria-label="Back to the portfolio">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg><span>Portfolio</span>
+        </a>
+        <a class="signature" href="../index.html" tabindex="-1" aria-hidden="true">Pascal Corso</a>
+        <button class="theme-toggle" type="button" aria-label="Switch to light walls" title="Light or dark walls">
+            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.05 8.05 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0-13a1 1 0 0 0 1-1V1a1 1 0 0 0-2 0v2a1 1 0 0 0 1 1zm0 16a1 1 0 0 0-1 1v2a1 1 0 0 0 2 0v-2a1 1 0 0 0-1-1zM4.22 5.64a1 1 0 0 0 1.42-1.42l-1.42-1.4a1 1 0 0 0-1.4 1.4zm14.14 12.72a1 1 0 0 0-1.42 1.42l1.42 1.4a1 1 0 0 0 1.4-1.4zM4 12a1 1 0 0 0-1-1H1a1 1 0 0 0 0 2h2a1 1 0 0 0 1-1zm19-1h-2a1 1 0 0 0 0 2h2a1 1 0 0 0 0-2zM4.22 18.36l-1.4 1.42a1 1 0 0 0 1.4 1.4l1.42-1.4a1 1 0 0 0-1.42-1.42zM18.36 5.64a1 1 0 0 0 .7-.3l1.42-1.4a1 1 0 0 0-1.4-1.4l-1.42 1.4a1 1 0 0 0 .7 1.7z"/></svg>
+        </button>
+    </div>
+
+    <header class="intro">
+        <div>
+            <p class="overline">Gallery &middot; 2012-2027</p>
+            <h1>A scientific journey,<br>in <em>36</em> renderings</h1>
+            <div class="rule" aria-hidden="true"></div>
+        </div>
+        <div>
+            <p class="lede">From the wheels of a musical fountain to the leaflets of prosthetic heart valves: simulations, flow measurements and design studies, hung room by room in the order they were made. Select a rendering to view it at full size.</p>
+            <div class="facts">
+                <div><b>21</b><span>Images</span></div>
+                <div><b>15</b><span>Videos</span></div>
+                <div><b>5</b><span>Rooms</span></div>
+            </div>
+        </div>
+    </header>
+
+    <nav class="floorplan" aria-label="Gallery rooms and filters">
+        <div class="floorplan-inner">
+            <div class="filters" role="group" aria-label="Show">
+                <button type="button" data-filter="all" aria-pressed="true">All<small>36</small></button>
+                <button type="button" data-filter="image" aria-pressed="false">Images<small>21</small></button>
+                <button type="button" data-filter="video" aria-pressed="false">Videos<small>15</small></button>
+            </div>
+            <ol class="rooms-index"><li><a href="#mons"><span>I</span>University of Mons</a></li><li><a href="#eth"><span>II</span>ETH Zurich</a></li><li><a href="#bern"><span>III</span>University of Bern</a></li><li><a href="#sdsc"><span>IV</span>ETH Zurich and SDSC</a></li><li><a href="#hid"><span>V</span>Hi-D Imaging</a></li></ol>
+        </div>
+    </nav>
+
+    <main id="main">
+    <section class="room" id="mons" aria-labelledby="h-mons">
+      <header class="plaque">
+        <p class="numeral"><svg viewBox="-8 0 75 94" role="img" aria-label="Room I"><path class="dust" d="M20.9 9.8 C34.9 10.3 49.5 8.6 62.9 6.5" stroke-width="10.76138305722383" pathLength="1" style="--d:0.00s"/><path class="stroke" d="M20.9 9.8 C34.9 10.3 49.5 8.6 62.9 6.5" stroke-width="6.76138305722383" pathLength="1" style="--d:0.00s"/><path class="stroke pass" d="M19.9 8.9 C33.2 11.3 50.5 7.3 62.3 5.5" stroke-width="3.7" pathLength="1" style="--d:0.00s"/><path class="dust" d="M38.6 9.6 C29.8 33.0 22.2 58.3 17.4 82.0" stroke-width="13.045193914504889" pathLength="1" style="--d:0.20s"/><path class="stroke" d="M38.6 9.6 C29.8 33.0 22.2 58.3 17.4 82.0" stroke-width="9.045193914504889" pathLength="1" style="--d:0.20s"/><path class="stroke pass" d="M38.3 10.6 C29.4 32.0 22.5 59.7 17.2 83.0" stroke-width="5.0" pathLength="1" style="--d:0.20s"/><path class="dust" d="M-1.6 83.8 C12.5 82.4 27.5 81.5 41.3 81.1" stroke-width="11.055187862260869" pathLength="1" style="--d:0.40s"/><path class="stroke" d="M-1.6 83.8 C12.5 82.4 27.5 81.5 41.3 81.1" stroke-width="7.055187862260868" pathLength="1" style="--d:0.40s"/><path class="stroke pass" d="M-2.3 83.9 C11.3 82.3 28.3 81.7 40.8 81.2" stroke-width="3.9" pathLength="1" style="--d:0.40s"/></svg></p>
+        <p class="overline">Room I · 2012-2014</p>
+        <h2 id="h-mons">A debut in fluid mechanics</h2>
+        <p class="place">University of Mons, Belgium</p>
+        <p class="walltext">Mechanical engineering studies, with the water-driven mechanisms of a musical fountain for a public garden and a first study of blood flow in intracranial aneurysms treated with flow-diverter stents. Then, as a scientific assistant from 2013 to 2014, conference contributions on the flow in cerebral and aortic aneurysms.</p>
+        <p class="count">6 images · 1 video</p>
+      </header>
+      <div class="wall">
+        <a class="piece" href="media/full/q01.jpg" data-i="0" data-kind="image" style="--ar:1.0835" aria-label="Musical fountain, wheel train, 2013 (image). Open larger view"><span class="frame"><img src="media/thumb/q01.jpg" alt="Musical fountain, wheel train. CAD assembly of the paddle wheel and the two norias that drive the musical fountain designed for the “Jardin musical des baigneuses”." loading="lazy" decoding="async" width="650" height="600"></span><span class="label"><span class="no">01</span><span class="t">Musical fountain, wheel train</span><span class="y">2013</span></span></a><a class="piece" href="media/full/q36.jpg" data-i="1" data-kind="image" style="--ar:2.1968" aria-label="Chimes and water seesaw, 2013 (image). Open larger view"><span class="frame"><img src="media/thumb/q36.jpg" alt="Chimes and water seesaw. CAD renderings of two further instruments of the fountain: a frame of tubular chimes struck by a rotating shaft (left) and a counterweighted seesaw that tips each time its bucket fills, after the Japanese shishi-odoshi (right)." loading="lazy" decoding="async" width="1318" height="600"></span><span class="label"><span class="no">02</span><span class="t">Chimes and water seesaw</span><span class="y">2013</span></span></a><a class="piece" href="media/full/q02.jpg" data-i="2" data-kind="image" style="--ar:1.001" aria-label="Noria, exploded view, 2013 (image). Open larger view"><span class="frame"><img src="media/thumb/q02.jpg" alt="Noria, exploded view. Exploded view of one of the fountain’s norias, taken from its manufacturing drawing, with the part numbers and a detail of the string tensioners." loading="lazy" decoding="async" width="601" height="600"></span><span class="label"><span class="no">03</span><span class="t">Noria, exploded view</span><span class="y">2013</span></span></a><a class="piece" href="media/full/q03.jpg" data-i="3" data-kind="image" style="--ar:1.1823" aria-label="Tracers and stent, 2013 (image). Open larger view"><span class="frame"><img src="media/thumb/q03.jpg" alt="Tracers and stent. Particle image velocimetry recording of a silicone phantom of an intracranial aneurysm seeded with tracers; the dashed ellipse marks the flow-diverter stent across the neck. The stents were manufactured by Cardiatis SA, now Intressa Vascular SA." loading="lazy" decoding="async" width="709" height="600"></span><span class="label"><span class="no">04</span><span class="t">Tracers and stent</span><span class="y">2013</span></span></a><a class="piece" href="media/video/q04v.mp4" data-i="4" data-kind="video" style="--ar:2.1145" aria-label="With and without a flow diverter, 2013 (video). Open larger view"><span class="frame"><img src="media/thumb/q04v.jpg" alt="With and without a flow diverter. The laser plane through the aneurysm phantom without (left) and with (right) a flow-diverter stent, alternating between the camera recording and the PIV velocity vectors at 117 mL/min: the stent breaks up the vortex that fills the untreated sac." loading="lazy" decoding="async" width="1269" height="600"><video muted loop playsinline preload="none" data-src="media/video/q04v.mp4" aria-hidden="true" tabindex="-1"></video><span class="badge" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3 1.8v8.4L10 6z"/></svg>0:07</span></span><span class="label"><span class="no">05</span><span class="t">With and without a flow diverter</span><span class="y">2013</span></span></a><a class="piece" href="media/full/q06.jpg" data-i="5" data-kind="image" style="--ar:0.8281" aria-label="Trapped vortex, 2013 (image). Open larger view"><span class="frame"><img src="media/thumb/q06.jpg" alt="Trapped vortex. Computed streamlines of the vortex that fills the aneurysm sac without a stent (COMSOL Multiphysics), coloured by velocity." loading="lazy" decoding="async" width="497" height="600"></span><span class="label"><span class="no">06</span><span class="t">Trapped vortex</span><span class="y">2013</span></span></a><a class="piece" href="media/full/q37.jpg" data-i="6" data-kind="image" style="--ar:1.4201" aria-label="Flow diverted, 2014 (image). Open larger view"><span class="frame"><img src="media/thumb/q37.jpg" alt="Flow diverted. Computed velocity vectors in the aneurysm sac at 117 mL/min, with the flow-diverter stent modelled as a porous layer across the neck (the two thin grey lines), where the Brinkman equations take over from the Navier-Stokes equations." loading="lazy" decoding="async" width="852" height="600"></span><span class="label"><span class="no">07</span><span class="t">Flow diverted</span><span class="y">2014</span></span></a>
+        <span class="wall-end" aria-hidden="true"></span>
+      </div>
+    </section>
+    <section class="room" id="eth" aria-labelledby="h-eth">
+      <header class="plaque">
+        <p class="numeral"><svg viewBox="-8 0 119 94" role="img" aria-label="Room II"><path class="dust" d="M20.1 9.4 C48.2 9.4 78.1 7.9 105.3 6.2" stroke-width="10.579772540148143" pathLength="1" style="--d:0.00s"/><path class="stroke" d="M20.1 9.4 C48.2 9.4 78.1 7.9 105.3 6.2" stroke-width="6.579772540148143" pathLength="1" style="--d:0.00s"/><path class="stroke pass" d="M20.0 8.9 C48.1 9.9 78.2 7.2 105.2 5.7" stroke-width="3.6" pathLength="1" style="--d:0.00s"/><path class="dust" d="M38.3 9.5 C28.7 32.8 22.1 58.5 17.5 82.5" stroke-width="13.044028413378301" pathLength="1" style="--d:0.20s"/><path class="stroke" d="M38.3 9.5 C28.7 32.8 22.1 58.5 17.5 82.5" stroke-width="9.044028413378301" pathLength="1" style="--d:0.20s"/><path class="stroke pass" d="M37.6 9.0 C27.6 33.3 22.8 57.8 17.1 81.9" stroke-width="5.0" pathLength="1" style="--d:0.20s"/><path class="dust" d="M83.6 9.2 C73.4 32.5 66.4 58.4 61.1 82.5" stroke-width="12.316096183033961" pathLength="1" style="--d:0.40s"/><path class="stroke" d="M83.6 9.2 C73.4 32.5 66.4 58.4 61.1 82.5" stroke-width="8.316096183033961" pathLength="1" style="--d:0.40s"/><path class="stroke pass" d="M83.1 8.2 C72.5 33.5 66.9 57.1 60.8 81.5" stroke-width="4.6" pathLength="1" style="--d:0.40s"/><path class="dust" d="M1.2 82.3 C28.7 81.5 57.9 81.7 84.6 82.1" stroke-width="10.92552893660646" pathLength="1" style="--d:0.60s"/><path class="stroke" d="M1.2 82.3 C28.7 81.5 57.9 81.7 84.6 82.1" stroke-width="6.92552893660646" pathLength="1" style="--d:0.60s"/><path class="stroke pass" d="M1.5 81.9 C29.1 81.9 57.7 81.1 84.8 81.7" stroke-width="3.8" pathLength="1" style="--d:0.60s"/></svg></p>
+        <p class="overline">Room II · 2015-2021</p>
+        <h2 id="h-eth">Disturbed aortic flow</h2>
+        <p class="place">ETH Zurich, Switzerland</p>
+        <p class="walltext">Doctoral research on the transition to turbulence downstream of severe stenoses and transcatheter valves, linking direct numerical simulation, 3D particle tracking velocimetry and 4D Flow MRI.</p>
+        <p class="count">5 images · 3 videos</p>
+      </header>
+      <div class="wall">
+        <a class="piece" href="media/video/q07.mp4" data-i="7" data-kind="video" style="--ar:0.5625" aria-label="Tracers in a silicone aorta, 2020 (video). Open larger view"><span class="frame"><img src="media/thumb/q07.jpg" alt="Tracers in a silicone aorta. 3D particle tracking velocimetry: fluorescent tracers lit by laser light flow through a compliant silicone aorta mounted in a pulsatile flow circuit." loading="lazy" decoding="async" width="338" height="600"><video muted loop playsinline preload="none" data-src="media/video/q07.mp4" aria-hidden="true" tabindex="-1"></video><span class="badge" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3 1.8v8.4L10 6z"/></svg>0:20</span></span><span class="label"><span class="no">08</span><span class="t">Tracers in a silicone aorta</span><span class="y">2020</span></span></a><a class="piece" href="media/full/q39.jpg" data-i="8" data-kind="image" style="--ar:1.5789" aria-label="Vortices behind transcatheter valves, 2019 (image). Open larger view"><span class="frame"><img src="media/thumb/q39.jpg" alt="Vortices behind transcatheter valves. Coherent vortical structures (positive Q, yellow), right-handed (red) and left-handed (blue) helical flow and velocity vectors, measured by 3D-PTV downstream of a severe stenosis, a CoreValve and an Evolut R valve (left to right in each group) at four instants of the cardiac cycle." loading="lazy" decoding="async" width="947" height="600"></span><span class="label"><span class="no">09</span><span class="t">Vortices behind transcatheter valves</span><span class="y">2019</span></span></a><a class="piece" href="media/full/q12.jpg" data-i="9" data-kind="image" style="--ar:3.3449" aria-label="Stress downstream of three valves, 2019 (image). Open larger view"><span class="frame"><img src="media/thumb/q12.jpg" alt="Stress downstream of three valves. Total shear stress at peak systole in a coronal plane and three cross-sections of the ascending aorta, for a severe stenosis, a CoreValve and an Evolut R valve (pairs, left to right), from 3D-PTV." loading="lazy" decoding="async" width="2007" height="600"></span><span class="label"><span class="no">10</span><span class="t">Stress downstream of three valves</span><span class="y">2019</span></span></a><a class="piece" href="media/video/q09.mp4" data-i="10" data-kind="video" style="--ar:1.4523" aria-label="Jet instability, 2020 (video). Open larger view"><span class="frame"><img src="media/thumb/q09.jpg" alt="Jet instability. Direct numerical simulation (Nek5000) of the jet issuing from a stenosis with 80% area reduction, with a time-varying inflow profile reconstructed by proper orthogonal decomposition and with a steady one." loading="lazy" decoding="async" width="871" height="600"><video muted loop playsinline preload="none" data-src="media/video/q09.mp4" aria-hidden="true" tabindex="-1"></video><span class="badge" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3 1.8v8.4L10 6z"/></svg>0:11</span></span><span class="label"><span class="no">11</span><span class="t">Jet instability</span><span class="y">2020</span></span></a><a class="piece" href="media/video/q10.mp4" data-i="11" data-kind="video" style="--ar:1.8251" aria-label="Virtual tracers, 2020 (video). Open larger view"><span class="frame"><img src="media/thumb/q10.jpg" alt="Virtual tracers. Tracers advected through the DNS velocity field at three seeding densities (mean spacing of 1.5 mm, 1 mm and 750 µm, left to right), reproducing 3D-PTV in silico." loading="lazy" decoding="async" width="1095" height="600"><video muted loop playsinline preload="none" data-src="media/video/q10.mp4" aria-hidden="true" tabindex="-1"></video><span class="badge" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3 1.8v8.4L10 6z"/></svg>0:11</span></span><span class="label"><span class="no">12</span><span class="t">Virtual tracers</span><span class="y">2020</span></span></a><a class="piece" href="media/full/q14.jpg" data-i="12" data-kind="image" style="--ar:0.6844" aria-label="Anatomy of a turbulent jet, 2020 (image). Open larger view"><span class="frame"><img src="media/thumb/q14.jpg" alt="Anatomy of a turbulent jet. Instantaneous DNS downstream of the stenosis: norms of the convective and viscous terms of the Navier-Stokes equations on two cross-sections of the ascending aorta." loading="lazy" decoding="async" width="411" height="600"></span><span class="label"><span class="no">13</span><span class="t">Anatomy of a turbulent jet</span><span class="y">2020</span></span></a><a class="piece" href="media/full/q13.jpg" data-i="13" data-kind="image" style="--ar:0.7333" aria-label="Pressure gradient and vortices, 2021 (image). Open larger view"><span class="frame"><img src="media/thumb/q13.jpg" alt="Pressure gradient and vortices. DNS downstream of a severe stenosis: line integral convolution of the instantaneous velocity, coloured by the pressure-gradient magnitude, with iso-surfaces of positive Q marking coherent vortices." loading="lazy" decoding="async" width="440" height="600"></span><span class="label"><span class="no">14</span><span class="t">Pressure gradient and vortices</span><span class="y">2021</span></span></a><a class="piece" href="media/full/q38.jpg" data-i="14" data-kind="image" style="--ar:1.0105" aria-label="Simulation meets 4D Flow MRI, 2021 (image). Open larger view"><span class="frame"><img src="media/thumb/q38.jpg" alt="Simulation meets 4D Flow MRI. Time-averaged streamlines in the stenosed ascending aorta seen from the front, the left and the back: DNS fields sampled by virtual tracers (in silico PTV, top) against 4D Flow MRI of the same aortic phantom (bottom), with left-handed helical regions in blue. The comparison links the simulations to particle tracking in vitro and to clinical imaging." loading="lazy" decoding="async" width="606" height="600"></span><span class="label"><span class="no">15</span><span class="t">Simulation meets 4D Flow MRI</span><span class="y">2021</span></span></a>
+        <span class="wall-end" aria-hidden="true"></span>
+      </div>
+    </section>
+    <section class="room" id="bern" aria-labelledby="h-bern">
+      <header class="plaque">
+        <p class="numeral"><svg viewBox="-8 0 163 94" role="img" aria-label="Room III"><path class="dust" d="M21.3 9.7 C63.6 9.7 108.6 9.6 149.6 7.0" stroke-width="10.38936494577457" pathLength="1" style="--d:0.00s"/><path class="stroke" d="M21.3 9.7 C63.6 9.7 108.6 9.6 149.6 7.0" stroke-width="6.38936494577457" pathLength="1" style="--d:0.00s"/><path class="stroke pass" d="M20.4 9.3 C62.2 10.2 109.5 8.9 149.0 6.6" stroke-width="3.5" pathLength="1" style="--d:0.00s"/><path class="dust" d="M38.5 8.6 C29.9 31.9 23.5 57.5 17.7 81.0" stroke-width="12.66924001587632" pathLength="1" style="--d:0.20s"/><path class="stroke" d="M38.5 8.6 C29.9 31.9 23.5 57.5 17.7 81.0" stroke-width="8.66924001587632" pathLength="1" style="--d:0.20s"/><path class="stroke pass" d="M37.7 7.7 C28.6 32.8 24.2 56.3 17.2 80.1" stroke-width="4.8" pathLength="1" style="--d:0.20s"/><path class="dust" d="M82.2 9.1 C72.7 32.6 67.1 58.8 61.6 82.6" stroke-width="12.199358413957784" pathLength="1" style="--d:0.40s"/><path class="stroke" d="M82.2 9.1 C72.7 32.6 67.1 58.8 61.6 82.6" stroke-width="8.199358413957784" pathLength="1" style="--d:0.40s"/><path class="stroke pass" d="M82.8 9.6 C73.7 32.1 66.5 59.5 61.9 83.1" stroke-width="4.5" pathLength="1" style="--d:0.40s"/><path class="dust" d="M126.6 9.4 C116.8 32.9 110.3 59.0 105.2 83.1" stroke-width="13.053915017890878" pathLength="1" style="--d:0.60s"/><path class="stroke" d="M126.6 9.4 C116.8 32.9 110.3 59.0 105.2 83.1" stroke-width="9.053915017890878" pathLength="1" style="--d:0.60s"/><path class="stroke pass" d="M125.9 9.5 C115.7 32.8 111.0 59.1 104.8 83.2" stroke-width="5.0" pathLength="1" style="--d:0.60s"/><path class="dust" d="M0.2 83.8 C42.3 82.2 87.1 80.6 128.0 81.1" stroke-width="10.805359857216994" pathLength="1" style="--d:0.80s"/><path class="stroke" d="M0.2 83.8 C42.3 82.2 87.1 80.6 128.0 81.1" stroke-width="6.8053598572169935" pathLength="1" style="--d:0.80s"/><path class="stroke pass" d="M-1.1 83.7 C40.3 82.3 88.3 80.5 127.2 81.0" stroke-width="3.7" pathLength="1" style="--d:0.80s"/></svg></p>
+        <p class="overline">Room III · 2020-2024</p>
+        <h2 id="h-bern">Bioprosthetic valves in motion</h2>
+        <p class="place">University of Bern, ARTORG Center</p>
+        <p class="walltext">Fluid-structure interaction simulations of bioprosthetic valves: vortex dynamics, the spectral signature of the jet and the haemodynamic footprint of calcification, with a carotid study validated against 4D Flow MRI.</p>
+        <p class="count">4 images · 4 videos</p>
+      </header>
+      <div class="wall">
+        <a class="piece" href="media/video/q15.mp4" data-i="15" data-kind="video" style="--ar:2.1573" aria-label="Vortices behind three valves, 2022 (video). Open larger view"><span class="frame"><img src="media/thumb/q15.jpg" alt="Vortices behind three valves. Coherent vortical structures (λ2 criterion) and velocity magnitude in two cross-sections downstream of a severe stenosis, a V-shaped and a U-shaped bioprosthetic valve (left to right), from DNS and fluid-structure interaction simulations." loading="lazy" decoding="async" width="1294" height="600"><video muted loop playsinline preload="none" data-src="media/video/q15.mp4" aria-hidden="true" tabindex="-1"></video><span class="badge" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3 1.8v8.4L10 6z"/></svg>0:20</span></span><span class="label"><span class="no">16</span><span class="t">Vortices behind three valves</span><span class="y">2022</span></span></a><a class="piece" href="media/video/q16.mp4" data-i="16" data-kind="video" style="--ar:2.1525" aria-label="Helical structures, 2024 (video). Open larger view"><span class="frame"><img src="media/thumb/q16.jpg" alt="Helical structures. Streamlines and helical structures of opposite sense (red and blue) downstream of the stenosis and of the V-shaped and U-shaped bioprosthetic valves." loading="lazy" decoding="async" width="1292" height="600"><video muted loop playsinline preload="none" data-src="media/video/q16.mp4" aria-hidden="true" tabindex="-1"></video><span class="badge" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3 1.8v8.4L10 6z"/></svg>0:11</span></span><span class="label"><span class="no">17</span><span class="t">Helical structures</span><span class="y">2024</span></span></a><a class="piece" href="media/video/q17.mp4" data-i="17" data-kind="video" style="--ar:2.1622" aria-label="Leaflet kinematics, 2023 (video). Open larger view"><span class="frame"><img src="media/thumb/q17.jpg" alt="Leaflet kinematics. Two bioprosthetic leaflet designs opening and closing in fluid-structure interaction simulations, with motion vectors on the leaflets and velocity vectors above the valve." loading="lazy" decoding="async" width="1297" height="600"><video muted loop playsinline preload="none" data-src="media/video/q17.mp4" aria-hidden="true" tabindex="-1"></video><span class="badge" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3 1.8v8.4L10 6z"/></svg>0:12</span></span><span class="label"><span class="no">18</span><span class="t">Leaflet kinematics</span><span class="y">2023</span></span></a><a class="piece free" href="media/full/q18.png" data-i="18" data-kind="image" style="--ar:2.6087" aria-label="Jet signatures, 2024 (image). Open larger view"><span class="frame"><img src="media/thumb/q18.png" alt="Jet signatures. Velocity magnitude in a cross-section 10 mm downstream of the sino-tubular junction at eight instants from 0.09 to 0.30 s, for the stenosis (top), the V-shaped valve (middle) and the U-shaped valve (bottom)." loading="lazy" decoding="async" width="1565" height="600"></span><span class="label"><span class="no">19</span><span class="t">Jet signatures</span><span class="y">2024</span></span></a><a class="piece" href="media/video/q19v.mp4" data-i="19" data-kind="video" style="--ar:4.1739" aria-label="Anisotropy, unrolled, 2023 (video). Open larger view"><span class="frame"><img src="media/thumb/q19v.jpg" alt="Anisotropy, unrolled. Instantaneous kinetic-energy anisotropy intensity on a spherical shell downstream of the valve, unrolled in azimuth (horizontal) and elevation (vertical), for a severe stenosis, a V-shaped and a U-shaped bioprosthetic valve (left to right)." loading="lazy" decoding="async" width="2504" height="600"><video muted loop playsinline preload="none" data-src="media/video/q19v.mp4" aria-hidden="true" tabindex="-1"></video><span class="badge" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3 1.8v8.4L10 6z"/></svg>0:11</span></span><span class="label"><span class="no">20</span><span class="t">Anisotropy, unrolled</span><span class="y">2023</span></span></a><a class="piece" href="media/full/q19s.jpg" data-i="20" data-kind="image" style="--ar:1.9124" aria-label="Anisotropy over systole, 2023 (image). Open larger view"><span class="frame"><img src="media/thumb/q19s.jpg" alt="Anisotropy over systole. Standard deviation over systole of the kinetic-energy anisotropy intensity on a spherical shell downstream of the valve (top) and the same field unrolled in azimuth and elevation (bottom), for a severe stenosis, a V-shaped and a U-shaped bioprosthetic valve (left to right)." loading="lazy" decoding="async" width="1147" height="600"></span><span class="label"><span class="no">21</span><span class="t">Anisotropy over systole</span><span class="y">2023</span></span></a><a class="piece" href="media/full/q20.jpg" data-i="21" data-kind="image" style="--ar:0.9698" aria-label="Where calcium settles, 2023 (image). Open larger view"><span class="frame"><img src="media/thumb/q20.jpg" alt="Where calcium settles. Haemodynamic indicators (time-averaged wall shear stress, oscillatory shear index, topological shear variation index, relative residence time) and structural ones (von Mises stress, scalar strain), row by row, on the three leaflets of a U-shaped (left) and a V-shaped (right) bioprosthetic design, combined to predict calcific regions." loading="lazy" decoding="async" width="582" height="600"></span><span class="label"><span class="no">22</span><span class="t">Where calcium settles</span><span class="y">2023</span></span></a><a class="piece" href="media/full/q21.jpg" data-i="22" data-kind="image" style="--ar:1.3953" aria-label="Carotid streamlines, 2025 (image). Open larger view"><span class="frame"><img src="media/thumb/q21.jpg" alt="Carotid streamlines. Streamlines in the healthy carotid bifurcation phantom from 4D Flow MRI, quasi-DNS in OpenFOAM and spectral-element DNS in Nek5000 (left to right). Pascal Corso ran the Nek5000 simulations against which the quasi-DNS was verified; their streamlines are rendered here in the same style, with a colour scale matched qualitatively." loading="lazy" decoding="async" width="837" height="600"></span><span class="label"><span class="no">23</span><span class="t">Carotid streamlines</span><span class="y">2025</span></span></a>
+        <span class="wall-end" aria-hidden="true"></span>
+      </div>
+    </section>
+    <section class="room" id="sdsc" aria-labelledby="h-sdsc">
+      <header class="plaque">
+        <p class="numeral"><svg viewBox="-8 0 149 94" role="img" aria-label="Room IV"><path class="dust" d="M21.9 9.5 C59.6 9.6 99.5 9.4 136.0 8.1" stroke-width="11.004945694666478" pathLength="1" style="--d:0.00s"/><path class="stroke" d="M21.9 9.5 C59.6 9.6 99.5 9.4 136.0 8.1" stroke-width="7.004945694666478" pathLength="1" style="--d:0.00s"/><path class="stroke pass" d="M22.9 9.6 C61.1 9.5 98.5 9.6 136.5 8.2" stroke-width="3.9" pathLength="1" style="--d:0.00s"/><path class="dust" d="M38.2 8.8 C30.3 32.1 23.4 57.3 19.6 81.0" stroke-width="12.549400755852325" pathLength="1" style="--d:0.20s"/><path class="stroke" d="M38.2 8.8 C30.3 32.1 23.4 57.3 19.6 81.0" stroke-width="8.549400755852325" pathLength="1" style="--d:0.20s"/><path class="stroke pass" d="M37.5 8.4 C29.1 32.5 24.2 56.8 19.1 80.6" stroke-width="4.7" pathLength="1" style="--d:0.20s"/><path class="dust" d="M71.2 8.6 C75.3 32.7 77.2 58.6 77.8 82.3" stroke-width="12.18146598343807" pathLength="1" style="--d:0.40s"/><path class="stroke" d="M71.2 8.6 C75.3 32.7 77.2 58.6 77.8 82.3" stroke-width="8.18146598343807" pathLength="1" style="--d:0.40s"/><path class="stroke pass" d="M71.4 7.6 C75.6 33.7 77.0 57.3 77.9 81.4" stroke-width="4.5" pathLength="1" style="--d:0.40s"/><path class="dust" d="M77.2 81.2 C95.9 58.4 111.7 31.5 126.9 7.4" stroke-width="12.21769688804215" pathLength="1" style="--d:0.60s"/><path class="stroke" d="M77.2 81.2 C95.9 58.4 111.7 31.5 126.9 7.4" stroke-width="8.21769688804215" pathLength="1" style="--d:0.60s"/><path class="stroke pass" d="M76.0 81.6 C93.9 58.0 112.9 32.0 126.2 7.8" stroke-width="4.5" pathLength="1" style="--d:0.60s"/><path class="dust" d="M0.9 82.3 C38.1 81.2 77.6 80.3 113.7 80.7" stroke-width="10.236872304192037" pathLength="1" style="--d:0.80s"/><path class="stroke" d="M0.9 82.3 C38.1 81.2 77.6 80.3 113.7 80.7" stroke-width="6.236872304192037" pathLength="1" style="--d:0.80s"/><path class="stroke pass" d="M1.3 82.5 C38.7 81.0 77.2 80.6 113.9 80.9" stroke-width="3.4" pathLength="1" style="--d:0.80s"/></svg></p>
+        <p class="overline">Room IV · 2024-2026</p>
+        <h2 id="h-sdsc">Valve design and generative models</h2>
+        <p class="place">ETH Zurich, independent research · Swiss Data Science Center</p>
+        <p class="walltext">Elastomeric and tissue valves compared through fluid-structure interaction simulations, calcification risk derived from strain-based Lyapunov exponents, and deep generative models that restore sparse flow and imaging data at a finer spatial resolution.</p>
+        <p class="count">4 images · 6 videos</p>
+      </header>
+      <div class="wall">
+        <a class="piece" href="media/video/q22.mp4" data-i="23" data-kind="video" style="--ar:2.4552" aria-label="Vorticity in a patient-specific aorta, 2025 (video). Open larger view"><span class="frame"><img src="media/thumb/q22.jpg" alt="Vorticity in a patient-specific aorta. Vorticity magnitude in a patient-specific curved aorta downstream of four prosthetic valves: two leaflet designs, each in silicone and in bovine pericardium." loading="lazy" decoding="async" width="1473" height="600"><video muted loop playsinline preload="none" data-src="media/video/q22.mp4" aria-hidden="true" tabindex="-1"></video><span class="badge" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3 1.8v8.4L10 6z"/></svg>0:12</span></span><span class="label"><span class="no">24</span><span class="t">Vorticity in a patient-specific aorta</span><span class="y">2025</span></span></a><a class="piece" href="media/video/q23.mp4" data-i="24" data-kind="video" style="--ar:1.3893" aria-label="Six valves in motion, 2026 (video). Open larger view"><span class="frame"><img src="media/thumb/q23.jpg" alt="Six valves in motion. Leaflet motion of six valve configurations: two leaflet designs (rows) with elastomeric, bovine and porcine leaflets (left to right)." loading="lazy" decoding="async" width="834" height="600"><video muted loop playsinline preload="none" data-src="media/video/q23.mp4" aria-hidden="true" tabindex="-1"></video><span class="badge" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3 1.8v8.4L10 6z"/></svg>0:10</span></span><span class="label"><span class="no">25</span><span class="t">Six valves in motion</span><span class="y">2026</span></span></a><a class="piece" href="media/video/q24.mp4" data-i="25" data-kind="video" style="--ar:2.0734" aria-label="Stretching, mapped, 2026 (video). Open larger view"><span class="frame"><img src="media/thumb/q24.jpg" alt="Stretching, mapped. Strain-based finite-time Lyapunov exponent on the leaflets through systole, the basis of the calcification risk classification: two leaflet designs (rows) with elastomeric, bovine and porcine leaflets (left to right)." loading="lazy" decoding="async" width="1244" height="600"><video muted loop playsinline preload="none" data-src="media/video/q24.mp4" aria-hidden="true" tabindex="-1"></video><span class="badge" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3 1.8v8.4L10 6z"/></svg>0:09</span></span><span class="label"><span class="no">26</span><span class="t">Stretching, mapped</span><span class="y">2026</span></span></a><a class="piece" href="media/video/q25.mp4" data-i="26" data-kind="video" style="--ar:2.1007" aria-label="Shear on polymer and tissue, 2026 (video). Open larger view"><span class="frame"><img src="media/thumb/q25.jpg" alt="Shear on polymer and tissue. Wall shear stress magnitude on the ventricular side of the leaflets through the cardiac cycle: two leaflet designs (rows) with elastomeric, bovine and porcine leaflets (left to right)." loading="lazy" decoding="async" width="1260" height="600"><video muted loop playsinline preload="none" data-src="media/video/q25.mp4" aria-hidden="true" tabindex="-1"></video><span class="badge" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3 1.8v8.4L10 6z"/></svg>0:11</span></span><span class="label"><span class="no">27</span><span class="t">Shear on polymer and tissue</span><span class="y">2026</span></span></a><a class="piece" href="media/full/q42.jpg" data-i="27" data-kind="image" style="--ar:0.7281" aria-label="Six jets, 2026 (image). Open larger view"><span class="frame"><img src="media/thumb/q42.jpg" alt="Six jets. Volume-rendered velocity above the valve and wall shear stress on the leaflets at five instants of systole (0.05 to 0.25 s, left to right), for two leaflet designs (each pair of rows) with elastomeric, bovine and porcine leaflets (top to bottom)." loading="lazy" decoding="async" width="437" height="600"></span><span class="label"><span class="no">28</span><span class="t">Six jets</span><span class="y">2026</span></span></a><a class="piece" href="media/video/q26.mp4" data-i="28" data-kind="video" style="--ar:2.5876" aria-label="Brain atlas, slice by slice, 2025 (video). Open larger view"><span class="frame"><img src="media/thumb/q26.jpg" alt="Brain atlas, slice by slice. Sections through the two 3D mouse brain datasets used to train a conditional variational autoencoder that restores missing planes and refines spatial resolution. Left: the Allen Mouse Brain Atlas at about 25 µm, from two-photon tomography, where intensity measures the emitted fluorescent signal. Right: the sphingomyelin SM 42:2 mapped at a coarser resolution by MALDI mass spectrometry imaging, where intensity measures the abundance of the ionised lipid in each slice." loading="lazy" decoding="async" width="1553" height="600"><video muted loop playsinline preload="none" data-src="media/video/q26.mp4" aria-hidden="true" tabindex="-1"></video><span class="badge" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3 1.8v8.4L10 6z"/></svg>0:07</span></span><span class="label"><span class="no">29</span><span class="t">Brain atlas, slice by slice</span><span class="y">2025</span></span></a><a class="piece free" href="media/full/q29.png" data-i="29" data-kind="image" style="--ar:2.5197" aria-label="Risk clusters, 2026 (image). Open larger view"><span class="frame"><img src="media/thumb/q29.png" alt="Risk clusters. FTLE-based calcification risk clusters on the aortic surface of the three leaflets (rows) for the six valve configurations, ordered by increasing overall risk (left to right)." loading="lazy" decoding="async" width="1512" height="600"></span><span class="label"><span class="no">30</span><span class="t">Risk clusters</span><span class="y">2026</span></span></a><a class="piece" href="media/full/q31.jpg" data-i="30" data-kind="image" style="--ar:2.3301" aria-label="From sparse to dense, 2025 (image). Open larger view"><span class="frame"><img src="media/thumb/q31.jpg" alt="From sparse to dense. Stenotic blood flow: sparse and noisy input (left), reconstruction by a conditional variational autoencoder (centre) and reference DNS field (right)." loading="lazy" decoding="async" width="1398" height="600"></span><span class="label"><span class="no">31</span><span class="t">From sparse to dense</span><span class="y">2025</span></span></a><a class="piece" href="media/full/q28.jpg" data-i="31" data-kind="image" style="--ar:1.0" aria-label="Zone of Bloody Shear, 2026 (image). Open larger view"><span class="frame"><img src="media/thumb/q28.jpg" alt="Zone of Bloody Shear. Blood-flow streamlines rising above a prosthetic aortic valve, with the viscous shear stress mapped on the ventricular side of its leaflets. Finalist of the Arts &amp; Science Contest." loading="lazy" decoding="async" width="600" height="600"></span><span class="label"><span class="no">32</span><span class="t">Zone of Bloody Shear</span><span class="y">2026</span></span></a><a class="piece" href="media/video/q30.mp4" data-i="32" data-kind="video" data-big="1" style="--ar:0.7292" aria-label="Jet through the whole aorta, 2025 (video). Open larger view"><span class="frame"><img src="media/thumb/q30.jpg" alt="Jet through the whole aorta. Volume rendering of velocity magnitude through the whole curved patient-specific aorta as a silicone valve opens and closes; black lines outline the leaflets and the aortic root." loading="lazy" decoding="async" width="438" height="600"><video muted loop playsinline preload="none" data-src="media/video/q30.mp4" aria-hidden="true" tabindex="-1"></video><span class="badge" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3 1.8v8.4L10 6z"/></svg>0:10</span></span><span class="label"><span class="no">33</span><span class="t">Jet through the whole aorta</span><span class="y">2025</span></span></a>
+        <span class="wall-end" aria-hidden="true"></span>
+      </div>
+    </section>
+    <section class="room" id="hid" aria-labelledby="h-hid">
+      <header class="plaque">
+        <p class="numeral"><svg viewBox="-8 0 105 94" role="img" aria-label="Room V"><path class="dust" d="M20.0 9.5 C43.8 9.2 68.9 9.0 91.9 6.9" stroke-width="10.907854301953428" pathLength="1" style="--d:0.00s"/><path class="stroke" d="M20.0 9.5 C43.8 9.2 68.9 9.0 91.9 6.9" stroke-width="6.907854301953427" pathLength="1" style="--d:0.00s"/><path class="stroke pass" d="M20.1 9.5 C43.8 9.2 68.9 9.0 91.9 7.0" stroke-width="3.8" pathLength="1" style="--d:0.00s"/><path class="dust" d="M25.7 7.7 C31.7 31.9 32.1 58.3 33.6 82.2" stroke-width="12.332252716433219" pathLength="1" style="--d:0.20s"/><path class="stroke" d="M25.7 7.7 C31.7 31.9 32.1 58.3 33.6 82.2" stroke-width="8.332252716433219" pathLength="1" style="--d:0.20s"/><path class="stroke pass" d="M25.0 6.8 C30.6 32.8 32.8 57.0 33.2 81.3" stroke-width="4.6" pathLength="1" style="--d:0.20s"/><path class="dust" d="M35.2 82.6 C52.2 58.9 68.7 32.7 83.2 8.3" stroke-width="12.597552318080629" pathLength="1" style="--d:0.40s"/><path class="stroke" d="M35.2 82.6 C52.2 58.9 68.7 32.7 83.2 8.3" stroke-width="8.597552318080629" pathLength="1" style="--d:0.40s"/><path class="stroke pass" d="M34.2 83.5 C50.6 58.0 69.7 33.9 82.6 9.2" stroke-width="4.7" pathLength="1" style="--d:0.40s"/><path class="dust" d="M-0.3 82.1 C23.2 81.7 48.2 80.7 71.1 81.0" stroke-width="10.65200287497385" pathLength="1" style="--d:0.60s"/><path class="stroke" d="M-0.3 82.1 C23.2 81.7 48.2 80.7 71.1 81.0" stroke-width="6.6520028749738485" pathLength="1" style="--d:0.60s"/><path class="stroke pass" d="M-0.7 82.1 C22.6 81.7 48.7 80.7 70.9 81.0" stroke-width="3.7" pathLength="1" style="--d:0.60s"/></svg></p>
+        <p class="overline">Room V · 2026-2027</p>
+        <h2 id="h-hid">Back to the laboratory</h2>
+        <p class="place">Hi-D Imaging AG, Switzerland</p>
+        <p class="walltext">Experimental flow research by 3D particle tracking velocimetry in silicone aortic phantoms, from the illuminated tracers to Lagrangian trajectories and volume renderings of the flow.</p>
+        <p class="count">2 images · 1 video</p>
+      </header>
+      <div class="wall">
+        <a class="piece" href="media/video/q32.mp4" data-i="33" data-kind="video" style="--ar:0.825" aria-label="Tracers in the aortic phantom, 2026 (video). Open larger view"><span class="frame"><img src="media/thumb/q32.jpg" alt="Tracers in the aortic phantom. Tracer-laden flow in a curved silicone aortic phantom under laser illumination, filmed from a single viewpoint during a 3D-PTV campaign (stabilised, real time)." loading="lazy" decoding="async" width="495" height="600"><video muted loop playsinline preload="none" data-src="media/video/q32.mp4" aria-hidden="true" tabindex="-1"></video><span class="badge" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3 1.8v8.4L10 6z"/></svg>0:05</span></span><span class="label"><span class="no">34</span><span class="t">Tracers in the aortic phantom</span><span class="y">2026</span></span></a><a class="piece" href="media/full/q43.jpg" data-i="34" data-kind="image" style="--ar:0.9832" aria-label="Stenosis against a transcatheter valve, 2026 (image). Open larger view"><span class="frame"><img src="media/thumb/q43.jpg" alt="Stenosis against a transcatheter valve. Mean (left) and fluctuating (right) kinetic energy at peak systole from 3D-PTV in a patient-specific silicone aortic phantom, downstream of a stenotic valve with rigid, thickened leaflets (top) and of a transcatheter aortic valve (bottom). Qualitative rendering of unpublished results." loading="lazy" decoding="async" width="590" height="600"></span><span class="label"><span class="no">35</span><span class="t">Stenosis against a transcatheter valve</span><span class="y">2026</span></span></a><a class="piece" href="media/full/q34.jpg" data-i="35" data-kind="image" style="--ar:0.9217" aria-label="Lagrangian trajectories, 2026 (image). Open larger view"><span class="frame"><img src="media/thumb/q34.jpg" alt="Lagrangian trajectories. 3D-PTV trajectories over one cardiac cycle downstream of a stenotic valve with rigid, thickened silicone leaflets, reconstructed with OpenPTV2 and OpenPTV-Cloud and coloured by speed." loading="lazy" decoding="async" width="553" height="600"></span><span class="label"><span class="no">36</span><span class="t">Lagrangian trajectories</span><span class="y">2026</span></span></a>
+        <span class="wall-end" aria-hidden="true"></span>
+      </div>
+    </section>
+    </main>
+
+    <footer>
+        <span>&copy; 2025-2026 Dr Pascal Corso. Some rights reserved.</span>
+        <span>Images and videos from the author&rsquo;s own research and work. <a href="../index.html">Return to the portfolio</a></span>
+    </footer>
+
+    <!-- Viewer -->
+    <div class="viewer" role="dialog" aria-modal="true" aria-labelledby="v-title" aria-hidden="true">
+        <div class="stage">
+            <span class="spinner" aria-hidden="true"></span>
+            <figure id="v-figure"></figure>
+            <button class="vbtn prev" type="button" aria-label="Previous rendering"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg></button>
+            <button class="vbtn next" type="button" aria-label="Next rendering"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></button>
+        </div>
+        <aside class="caption">
+            <p class="counter" id="v-counter"></p>
+            <h3 id="v-title"></h3>
+            <p class="desc" id="v-desc"></p>
+            <dl>
+                <dt>Year</dt><dd id="v-year"></dd>
+                <dt>Institution</dt><dd id="v-inst"></dd>
+                <dt>Context</dt><dd id="v-ctx"></dd>
+                <dt id="v-links-dt" hidden>Links</dt><dd id="v-links" hidden></dd>
+            </dl>
+            <div class="legend" id="v-legend" aria-label="Colour scale"></div>
+            <p class="hint"><kbd>&larr;</kbd> <kbd>&rarr;</kbd> to browse, <kbd>Esc</kbd> to close</p>
+        </aside>
+        <button class="vbtn close" type="button" aria-label="Close"><svg viewBox="0 0 16 16"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button>
+    </div>
+
+    <script>
+    (function () {
+        'use strict';
+        var ITEMS = [{"id":"q01","n":1,"room":"mons","kind":"image","title":"Musical fountain, wheel train","desc":"CAD assembly of the paddle wheel and the two norias that drive the musical fountain designed for the “Jardin musical des baigneuses”.","year":"2013","inst":"University of Mons","ctx":"Final-year project, Caterpillar Inc. prize for creativity","w":895,"h":826,"ar":1.0835,"thumb":"media/thumb/q01.jpg","alpha":false,"legend":[],"links":[],"big":false,"src":"media/full/q01.jpg"},{"id":"q36","n":2,"room":"mons","kind":"image","title":"Chimes and water seesaw","desc":"CAD renderings of two further instruments of the fountain: a frame of tubular chimes struck by a rotating shaft (left) and a counterweighted seesaw that tips each time its bucket fills, after the Japanese shishi-odoshi (right).","year":"2013","inst":"University of Mons","ctx":"Final-year project","w":2560,"h":1166,"ar":2.1968,"thumb":"media/thumb/q36.jpg","alpha":false,"legend":[],"links":[],"big":false,"src":"media/full/q36.jpg"},{"id":"q02","n":3,"room":"mons","kind":"image","title":"Noria, exploded view","desc":"Exploded view of one of the fountain’s norias, taken from its manufacturing drawing, with the part numbers and a detail of the string tensioners.","year":"2013","inst":"University of Mons","ctx":"Final-year project","w":2560,"h":2558,"ar":1.001,"thumb":"media/thumb/q02.jpg","alpha":false,"legend":[],"links":[],"big":false,"src":"media/full/q02.jpg"},{"id":"q03","n":4,"room":"mons","kind":"image","title":"Tracers and stent","desc":"Particle image velocimetry recording of a silicone phantom of an intracranial aneurysm seeded with tracers; the dashed ellipse marks the flow-diverter stent across the neck. The stents were manufactured by Cardiatis SA, now Intressa Vascular SA.","year":"2013","inst":"University of Mons","ctx":"Master’s thesis on flow-diverter stents","w":2214,"h":1872,"ar":1.1823,"thumb":"media/thumb/q03.jpg","alpha":false,"legend":[],"links":[],"big":false,"src":"media/full/q03.jpg"},{"id":"q04v","n":5,"room":"mons","kind":"video","title":"With and without a flow diverter","desc":"The laser plane through the aneurysm phantom without (left) and with (right) a flow-diverter stent, alternating between the camera recording and the PIV velocity vectors at 117 mL/min: the stent breaks up the vortex that fills the untreated sac.","year":"2013","inst":"University of Mons","ctx":"Master’s thesis; Corso et al., ICBES 2014, Prague","w":1724,"h":816,"ar":2.1145,"thumb":"media/thumb/q04v.jpg","alpha":false,"legend":[],"links":[],"big":false,"src":"media/video/q04v.mp4","poster":"media/poster/q04v.jpg","dur":7.1},{"id":"q06","n":6,"room":"mons","kind":"image","title":"Trapped vortex","desc":"Computed streamlines of the vortex that fills the aneurysm sac without a stent (COMSOL Multiphysics), coloured by velocity.","year":"2013","inst":"University of Mons","ctx":"Master’s thesis on flow-diverter stents","w":1010,"h":1220,"ar":0.8281,"thumb":"media/thumb/q06.jpg","alpha":false,"legend":[],"links":[],"big":false,"src":"media/full/q06.jpg"},{"id":"q37","n":7,"room":"mons","kind":"image","title":"Flow diverted","desc":"Computed velocity vectors in the aneurysm sac at 117 mL/min, with the flow-diverter stent modelled as a porous layer across the neck (the two thin grey lines), where the Brinkman equations take over from the Navier-Stokes equations.","year":"2014","inst":"University of Mons","ctx":"Corso et al., ICBES 2014, Prague","w":2052,"h":1445,"ar":1.4201,"thumb":"media/thumb/q37.jpg","alpha":false,"legend":[{"q":"Velocity magnitude","u":"mm/s","lo":"0","hi":"1","stops":["#00007f","#0000ff","#007fff","#00ffff","#7fff7f","#ffff00","#ff7f00","#ff0000","#7f0000"]}],"links":[],"big":false,"src":"media/full/q37.jpg"},{"id":"q07","n":8,"room":"eth","kind":"video","title":"Tracers in a silicone aorta","desc":"3D particle tracking velocimetry: fluorescent tracers lit by laser light flow through a compliant silicone aorta mounted in a pulsatile flow circuit.","year":"2020","inst":"ETH Zurich","ctx":"Doctoral thesis and defence","w":900,"h":1600,"ar":0.5625,"thumb":"media/thumb/q07.jpg","alpha":false,"legend":[],"links":[],"big":false,"src":"media/video/q07.mp4","poster":"media/poster/q07.jpg","dur":20.4},{"id":"q39","n":9,"room":"eth","kind":"image","title":"Vortices behind transcatheter valves","desc":"Coherent vortical structures (positive Q, yellow), right-handed (red) and left-handed (blue) helical flow and velocity vectors, measured by 3D-PTV downstream of a severe stenosis, a CoreValve and an Evolut R valve (left to right in each group) at four instants of the cardiac cycle.","year":"2019","inst":"ETH Zurich","ctx":"Corso et al., Annals of Biomedical Engineering, 2019","w":2405,"h":1522,"ar":1.5789,"thumb":"media/thumb/q39.jpg","alpha":false,"legend":[{"q":"Iso-surfaces and vectors","u":"","cats":[["coherent vortices (Q > 0)","#d9cf55"],["right-handed helical flow","#d42525"],["left-handed helical flow","#2b2bd0"],["velocity vectors","#9cc89c"]]}],"links":[["Corso et al., Annals of Biomedical Engineering, 2019","https://doi.org/10.1007/s10439-019-02289-y"]],"big":false,"src":"media/full/q39.jpg"},{"id":"q12","n":10,"room":"eth","kind":"image","title":"Stress downstream of three valves","desc":"Total shear stress at peak systole in a coronal plane and three cross-sections of the ascending aorta, for a severe stenosis, a CoreValve and an Evolut R valve (pairs, left to right), from 3D-PTV.","year":"2019","inst":"ETH Zurich","ctx":"Corso et al., Annals of Biomedical Engineering, 2019","w":2091,"h":625,"ar":3.3449,"thumb":"media/thumb/q12.jpg","alpha":false,"legend":[{"q":"Total shear stress","u":"(dimensionless)","lo":"0","hi":"0.2","stops":["#000094","#000eff","#0489fc","#0bfff5","#558d5f","#fafe09","#ff8601","#fd1200","#9c0204"]}],"links":[["Corso et al., Annals of Biomedical Engineering, 2019","https://doi.org/10.1007/s10439-019-02289-y"]],"big":false,"src":"media/full/q12.jpg"},{"id":"q09","n":11,"room":"eth","kind":"video","title":"Jet instability","desc":"Direct numerical simulation (Nek5000) of the jet issuing from a stenosis with 80% area reduction, with a time-varying inflow profile reconstructed by proper orthogonal decomposition and with a steady one.","year":"2020","inst":"ETH Zurich","ctx":"Doctoral thesis and defence","w":1424,"h":980,"ar":1.4523,"thumb":"media/thumb/q09.jpg","alpha":false,"legend":[{"q":"Velocity-gradient magnitude ‖∇v‖","u":"","lo":"0","hi":"50","stops":["#ededed","#cbcbcb","#b3b3b3","#919191","#777777","#565658","#363636","#1f1f1f","#000000"]}],"links":[],"big":false,"src":"media/video/q09.mp4","poster":"media/poster/q09.jpg","dur":10.6},{"id":"q10","n":12,"room":"eth","kind":"video","title":"Virtual tracers","desc":"Tracers advected through the DNS velocity field at three seeding densities (mean spacing of 1.5 mm, 1 mm and 750 µm, left to right), reproducing 3D-PTV in silico.","year":"2020","inst":"ETH Zurich","ctx":"Doctoral thesis; Corso et al., IEEE Trans. Biomed. Eng., 2021","w":1496,"h":820,"ar":1.8251,"thumb":"media/thumb/q10.jpg","alpha":false,"legend":[],"links":[["Corso et al., IEEE Trans. Biomed. Eng., 2021","https://doi.org/10.1109/TBME.2020.3018173"]],"big":false,"src":"media/video/q10.mp4","poster":"media/poster/q10.jpg","dur":10.8},{"id":"q14","n":13,"room":"eth","kind":"image","title":"Anatomy of a turbulent jet","desc":"Instantaneous DNS downstream of the stenosis: norms of the convective and viscous terms of the Navier-Stokes equations on two cross-sections of the ascending aorta.","year":"2020","inst":"ETH Zurich","ctx":"Doctoral thesis and defence","w":816,"h":1193,"ar":0.6844,"thumb":"media/thumb/q14.jpg","alpha":false,"legend":[{"q":"Norm of the convective term","u":"(dimensionless)","lo":"0","hi":"20","stops":["#1d0100","#660000","#b50000","#ee0900","#ff5800","#ffa800","#ffe71c","#fffe6c","#fffee3"]},{"q":"Norm of the viscous term","u":"(dimensionless)","lo":"0","hi":"1.5","stops":["#060a5e","#244a84","#4d8aaa","#96d3e1","#f9f5e8","#eda883","#c8523b","#911419","#601033"]}],"links":[],"big":false,"src":"media/full/q14.jpg"},{"id":"q13","n":14,"room":"eth","kind":"image","title":"Pressure gradient and vortices","desc":"DNS downstream of a severe stenosis: line integral convolution of the instantaneous velocity, coloured by the pressure-gradient magnitude, with iso-surfaces of positive Q marking coherent vortices.","year":"2021","inst":"ETH Zurich","ctx":"Corso et al., IEEE Trans. Biomed. Eng., 2021","w":1783,"h":2430,"ar":0.7333,"thumb":"media/thumb/q13.jpg","alpha":false,"legend":[{"q":"Pressure-gradient magnitude","u":"(dimensionless)","lo":"0","hi":"5","stops":["#1b09fb","#5936d6","#7353bc","#7d6b9f","#878787","#a19c73","#c0bb60","#ded947","#fafb17"]}],"links":[["Corso et al., IEEE Trans. Biomed. Eng., 2021","https://doi.org/10.1109/TBME.2020.3018173"]],"big":false,"src":"media/full/q13.jpg"},{"id":"q38","n":15,"room":"eth","kind":"image","title":"Simulation meets 4D Flow MRI","desc":"Time-averaged streamlines in the stenosed ascending aorta seen from the front, the left and the back: DNS fields sampled by virtual tracers (in silico PTV, top) against 4D Flow MRI of the same aortic phantom (bottom), with left-handed helical regions in blue. The comparison links the simulations to particle tracking in vitro and to clinical imaging.","year":"2021","inst":"ETH Zurich","ctx":"Doctoral thesis; Corso et al., Magn. Reson. Med., 2021","w":2387,"h":2361,"ar":1.0105,"thumb":"media/thumb/q38.jpg","alpha":false,"legend":[{"q":"Velocity magnitude","u":"(dimensionless)","lo":"0","hi":"1.5","stops":["#161616","#4d4d4d","#858585","#bcbcbc","#f4f2f1","#f1c6b2","#df876c","#bf4843","#76091d"]},{"q":"Negative local normalised helicity (−0.5)","u":"","cats":[["left-handed helical flow","#4b4fd6"]]}],"links":[["Corso et al., Magn. Reson. Med., 2021","https://doi.org/10.1002/mrm.28795"]],"big":false,"src":"media/full/q38.jpg"},{"id":"q15","n":16,"room":"bern","kind":"video","title":"Vortices behind three valves","desc":"Coherent vortical structures (λ2 criterion) and velocity magnitude in two cross-sections downstream of a severe stenosis, a V-shaped and a U-shaped bioprosthetic valve (left to right), from DNS and fluid-structure interaction simulations.","year":"2022","inst":"University of Bern, ARTORG Center","ctx":"EFMC14, Athens; Corso et al., Comput. Biol. Med., 2024","w":1920,"h":890,"ar":2.1573,"thumb":"media/thumb/q15.jpg","alpha":false,"legend":[{"q":"Velocity magnitude","u":"m/s","lo":"0","hi":"2","stops":["#3e3fcd","#030461","#02cfe2","#00ac58","#7fc000","#ffc700","#e24f01","#6f0303","#d24443"]},{"q":"Vortical structures (λ2 < 0)","u":"","cats":[["vortex cores","#6b0f12"]]}],"links":[["Corso et al., Comput. Biol. Med., 2024 (Part I)","https://doi.org/10.1016/j.compbiomed.2024.108526"],["Corso et al., Comput. Biol. Med., 2024 (Part II)","https://doi.org/10.1016/j.compbiomed.2024.108552"]],"big":false,"src":"media/video/q15.mp4","poster":"media/poster/q15.jpg","dur":20.0},{"id":"q16","n":17,"room":"bern","kind":"video","title":"Helical structures","desc":"Streamlines and helical structures of opposite sense (red and blue) downstream of the stenosis and of the V-shaped and U-shaped bioprosthetic valves.","year":"2024","inst":"University of Bern, ARTORG Center","ctx":"Corso et al., Comput. Biol. Med., 2024","w":1920,"h":892,"ar":2.1525,"thumb":"media/thumb/q16.jpg","alpha":false,"legend":[{"q":"Helical structures","u":"","cats":[["positive helicity","#e2231a"],["negative helicity","#1f2fd8"]]}],"links":[["Corso et al., Comput. Biol. Med., 2024 (Part I)","https://doi.org/10.1016/j.compbiomed.2024.108526"],["Corso et al., Comput. Biol. Med., 2024 (Part II)","https://doi.org/10.1016/j.compbiomed.2024.108552"]],"big":false,"src":"media/video/q16.mp4","poster":"media/poster/q16.jpg","dur":11.4},{"id":"q17","n":18,"room":"bern","kind":"video","title":"Leaflet kinematics","desc":"Two bioprosthetic leaflet designs opening and closing in fluid-structure interaction simulations, with motion vectors on the leaflets and velocity vectors above the valve.","year":"2023","inst":"University of Bern, ARTORG Center","ctx":"ESB 2023, Maastricht","w":1920,"h":888,"ar":2.1622,"thumb":"media/thumb/q17.jpg","alpha":false,"legend":[],"links":[],"big":false,"src":"media/video/q17.mp4","poster":"media/poster/q17.jpg","dur":12.0},{"id":"q18","n":19,"room":"bern","kind":"image","title":"Jet signatures","desc":"Velocity magnitude in a cross-section 10 mm downstream of the sino-tubular junction at eight instants from 0.09 to 0.30 s, for the stenosis (top), the V-shaped valve (middle) and the U-shaped valve (bottom).","year":"2024","inst":"University of Bern, ARTORG Center","ctx":"Corso et al., Comput. Biol. Med., 2024 (Part I)","w":2359,"h":904,"ar":2.6087,"thumb":"media/thumb/q18.png","alpha":true,"legend":[{"q":"Velocity magnitude","u":"m/s","lo":"0","hi":"2","stops":["#3e3fcd","#030461","#02cfe2","#00ac58","#7fc000","#ffc700","#e24f01","#6f0303","#d24443"]}],"links":[["Corso et al., Comput. Biol. Med., 2024 (Part I)","https://doi.org/10.1016/j.compbiomed.2024.108526"]],"big":false,"src":"media/full/q18.png"},{"id":"q19v","n":20,"room":"bern","kind":"video","title":"Anisotropy, unrolled","desc":"Instantaneous kinetic-energy anisotropy intensity on a spherical shell downstream of the valve, unrolled in azimuth (horizontal) and elevation (vertical), for a severe stenosis, a V-shaped and a U-shaped bioprosthetic valve (left to right).","year":"2023","inst":"University of Bern, ARTORG Center","ctx":"CFC 2023, Cannes; Corso et al., Comput. Biol. Med., 2024 (Part II)","w":1920,"h":460,"ar":4.1739,"thumb":"media/thumb/q19v.jpg","alpha":false,"legend":[{"q":"Kinetic-energy anisotropy intensity","u":"%","lo":"0","hi":"40","stops":["#000000","#3d0000","#7a0000","#b80000","#f50a00","#ff4800","#ff8700","#ffc500","#ffff3c","#ffffff"]}],"links":[["Corso et al., Comput. Biol. Med., 2024 (Part II)","https://doi.org/10.1016/j.compbiomed.2024.108552"]],"big":false,"src":"media/video/q19v.mp4","poster":"media/poster/q19v.jpg","dur":11.2},{"id":"q19s","n":21,"room":"bern","kind":"image","title":"Anisotropy over systole","desc":"Standard deviation over systole of the kinetic-energy anisotropy intensity on a spherical shell downstream of the valve (top) and the same field unrolled in azimuth and elevation (bottom), for a severe stenosis, a V-shaped and a U-shaped bioprosthetic valve (left to right).","year":"2023","inst":"University of Bern, ARTORG Center","ctx":"CFC 2023, Cannes; Corso et al., Comput. Biol. Med., 2024 (Part II)","w":2560,"h":1339,"ar":1.9124,"thumb":"media/thumb/q19s.jpg","alpha":false,"legend":[{"q":"Standard deviation of the anisotropy intensity over systole","u":"%","lo":"0","hi":"15","stops":["#ff1d00","#ffd200","#72ff00","#00ff48","#00fcff","#0048ff","#7200ff","#ff00d2","#ff001e"]}],"links":[["Corso et al., Comput. Biol. Med., 2024 (Part II)","https://doi.org/10.1016/j.compbiomed.2024.108552"]],"big":false,"src":"media/full/q19s.jpg"},{"id":"q20","n":22,"room":"bern","kind":"image","title":"Where calcium settles","desc":"Haemodynamic indicators (time-averaged wall shear stress, oscillatory shear index, topological shear variation index, relative residence time) and structural ones (von Mises stress, scalar strain), row by row, on the three leaflets of a U-shaped (left) and a V-shaped (right) bioprosthetic design, combined to predict calcific regions.","year":"2023","inst":"University of Bern, ARTORG Center, with Empa","ctx":"Tsolaki, Corso et al., Acta Biomaterialia, 2023","w":1409,"h":1453,"ar":0.9698,"thumb":"media/thumb/q20.jpg","alpha":false,"legend":[{"q":"Time-averaged wall shear stress","u":"Pa","lo":"0","hi":"4","stops":["#000018","#0000cc","#0085fe","#01ffc1","#01fe03","#b3ff00","#ff9501","#fb0023","#e300e3"]},{"q":"Oscillatory shear index","u":"","lo":"0","hi":"0.5","stops":["#bcdaf4","#388dce","#135089","#135b36","#308027","#90b661","#e7bf82","#c7694d","#770e08"]},{"q":"Topological shear variation index","u":"1/m","lo":"0","hi":"750","stops":["#1b045f","#0e40af","#088fc9","#53e9dd","#f9fff5","#f0d152","#db8027","#b72911","#4c0116"]},{"q":"Relative residence time","u":"s","lo":"0","hi":"0.05","stops":["#00009e","#0018ff","#0092ff","#0bfff3","#87ff79","#fffc00","#fe8400","#fe0a00","#900000"]},{"q":"Von Mises stress","u":"kPa","lo":"5","hi":"20","stops":["#3e3fcd","#030461","#01d0e2","#00ad5b","#7ebf00","#ffc800","#e55000","#6e0202","#cf4342"]},{"q":"Scalar strain","u":"","lo":"1.5","hi":"3","stops":["#f0f0f0","#d3d3d3","#b5b5b5","#989898","#7a7a7a","#5c5c5c","#3f3f3f","#222222","#040404"]}],"links":[["Tsolaki, Corso et al., Acta Biomaterialia, 2023","https://doi.org/10.1016/j.actbio.2023.07.044"]],"big":false,"src":"media/full/q20.jpg"},{"id":"q21","n":23,"room":"bern","kind":"image","title":"Carotid streamlines","desc":"Streamlines in the healthy carotid bifurcation phantom from 4D Flow MRI, quasi-DNS in OpenFOAM and spectral-element DNS in Nek5000 (left to right). Pascal Corso ran the Nek5000 simulations against which the quasi-DNS was verified; their streamlines are rendered here in the same style, with a colour scale matched qualitatively.","year":"2025","inst":"University of Bern, ARTORG Center","ctx":"Mokhtari et al., Comput. Biol. Med., 2025","w":1698,"h":1217,"ar":1.3953,"thumb":"media/thumb/q21.jpg","alpha":false,"legend":[{"q":"Velocity magnitude (MRI and OpenFOAM)","u":"m/s","lo":"0","hi":"0.3","stops":["#1d2a63","#2c5d8f","#4b94b0","#a6d3dd","#f4f0ea","#ebc29e","#cf7f55","#a53b2b","#5c0f1e"]}],"links":[["Mokhtari et al., Comput. Biol. Med., 2025","https://doi.org/10.1016/j.compbiomed.2025.110405"]],"big":false,"src":"media/full/q21.jpg"},{"id":"q22","n":24,"room":"sdsc","kind":"video","title":"Vorticity in a patient-specific aorta","desc":"Vorticity magnitude in a patient-specific curved aorta downstream of four prosthetic valves: two leaflet designs, each in silicone and in bovine pericardium.","year":"2025","inst":"ETH Zurich, independent research","ctx":"EFDC2, Dublin","w":1920,"h":782,"ar":2.4552,"thumb":"media/thumb/q22.jpg","alpha":false,"legend":[{"q":"Vorticity magnitude","u":"1/s","lo":"1,200","mid":"2,100","hi":"4,000","stops":["#ffd400","#ffd400","#ffd400","#e02010","#e02010","#e02010","#e02010","#e02010","#e02010"]}],"links":[],"big":false,"src":"media/video/q22.mp4","poster":"media/poster/q22.jpg","dur":12.3},{"id":"q23","n":25,"room":"sdsc","kind":"video","title":"Six valves in motion","desc":"Leaflet motion of six valve configurations: two leaflet designs (rows) with elastomeric, bovine and porcine leaflets (left to right).","year":"2026","inst":"ETH Zurich, independent research","ctx":"WCCM-ECCOMAS 2026, Munich; Corso et al., npj Digital Medicine, 2026","w":1846,"h":1328,"ar":1.3893,"thumb":"media/thumb/q23.jpg","alpha":false,"legend":[],"links":[["Corso et al., npj Digital Medicine, 2026","https://doi.org/10.1038/s41746-026-03212-1"]],"big":false,"src":"media/video/q23.mp4","poster":"media/poster/q23.jpg","dur":9.8},{"id":"q24","n":26,"room":"sdsc","kind":"video","title":"Stretching, mapped","desc":"Strain-based finite-time Lyapunov exponent on the leaflets through systole, the basis of the calcification risk classification: two leaflet designs (rows) with elastomeric, bovine and porcine leaflets (left to right).","year":"2026","inst":"ETH Zurich, independent research","ctx":"WCCM-ECCOMAS 2026, Munich; Corso et al., npj Digital Medicine, 2026","w":1920,"h":926,"ar":2.0734,"thumb":"media/thumb/q24.jpg","alpha":false,"legend":[{"q":"Strain-based finite-time Lyapunov exponent","u":"1/s","lo":"100","hi":"7,500","stops":["#02d0da","#02b2d3","#0267d7","#0227de","#010287","#e62b02","#e76f03","#e7b203","#ebef06"]}],"links":[["Corso et al., npj Digital Medicine, 2026","https://doi.org/10.1038/s41746-026-03212-1"]],"big":false,"src":"media/video/q24.mp4","poster":"media/poster/q24.jpg","dur":9.4},{"id":"q25","n":27,"room":"sdsc","kind":"video","title":"Shear on polymer and tissue","desc":"Wall shear stress magnitude on the ventricular side of the leaflets through the cardiac cycle: two leaflet designs (rows) with elastomeric, bovine and porcine leaflets (left to right).","year":"2026","inst":"ETH Zurich, independent research","ctx":"Corso et al., npj Digital Medicine, 2026","w":1920,"h":914,"ar":2.1007,"thumb":"media/thumb/q25.jpg","alpha":false,"legend":[{"q":"Wall shear stress magnitude","u":"Pa","lo":"0","hi":"1","stops":["#00011c","#0001d2","#0085fe","#00fec2","#01ff04","#b7ff00","#fe9301","#fa0121","#e500e5"]}],"links":[["Corso et al., npj Digital Medicine, 2026","https://doi.org/10.1038/s41746-026-03212-1"]],"big":false,"src":"media/video/q25.mp4","poster":"media/poster/q25.jpg","dur":10.6},{"id":"q42","n":28,"room":"sdsc","kind":"image","title":"Six jets","desc":"Volume-rendered velocity above the valve and wall shear stress on the leaflets at five instants of systole (0.05 to 0.25 s, left to right), for two leaflet designs (each pair of rows) with elastomeric, bovine and porcine leaflets (top to bottom).","year":"2026","inst":"ETH Zurich, independent research","ctx":"Corso et al., npj Digital Medicine, 2026","w":1353,"h":1859,"ar":0.7281,"thumb":"media/thumb/q42.jpg","alpha":false,"legend":[{"q":"Velocity magnitude","u":"m/s","lo":"0","hi":"1.4 to 2.0","stops":["#feeede","#ffb36b","#ff7e05","#e14401","#b60b00","#8b0000","#5e0000","#310100","#0a0000"]},{"q":"Wall shear stress magnitude","u":"Pa","lo":"0","hi":"1","stops":["#010019","#0100cd","#0182ff","#00ffc8","#01ff03","#b5fe02","#ff9601","#fb001f","#e501df"]}],"links":[["Corso et al., npj Digital Medicine, 2026","https://doi.org/10.1038/s41746-026-03212-1"]],"big":false,"src":"media/full/q42.jpg"},{"id":"q26","n":29,"room":"sdsc","kind":"video","title":"Brain atlas, slice by slice","desc":"Sections through the two 3D mouse brain datasets used to train a conditional variational autoencoder that restores missing planes and refines spatial resolution. Left: the Allen Mouse Brain Atlas at about 25 µm, from two-photon tomography, where intensity measures the emitted fluorescent signal. Right: the sphingomyelin SM 42:2 mapped at a coarser resolution by MALDI mass spectrometry imaging, where intensity measures the abundance of the ionised lipid in each slice.","year":"2025","inst":"Swiss Data Science Center, ETH Zurich","ctx":"CMBBE 2025, Barcelona","w":1654,"h":640,"ar":2.5876,"thumb":"media/thumb/q26.jpg","alpha":false,"legend":[{"q":"Fluorescence density, two-photon tomography (left)","u":"","lo":"0","hi":"0.5","stops":["#0a0303","#521311","#911413","#d70001","#e53f00","#e47300","#e5bd00","#e9e82a","#f9fad4"]},{"q":"SM 42:2 intensity, MALDI imaging (right)","u":"","lo":"0","hi":"0.15","stops":["#b91827","#de624d","#ef9c7d","#f4bda3","#d9d9d9","#aec6fb","#8faefd","#617fe9","#3f4dbc"]}],"links":[["brain-lipid-cvae (GitHub)","https://github.com/pascal-corso/brain-lipid-cvae"],["brain-lipid-cvae-gpu (GitHub)","https://github.com/pascal-corso/brain-lipid-cvae-gpu"],["Lein et al., Nature, 2007","https://doi.org/10.1038/nature05453"],["Fusar Bassini et al., Nature, 2026","https://www.nature.com/articles/s41586-026-11050-0"]],"big":false,"src":"media/video/q26.mp4","poster":"media/poster/q26.jpg","dur":7.0},{"id":"q29","n":30,"room":"sdsc","kind":"image","title":"Risk clusters","desc":"FTLE-based calcification risk clusters on the aortic surface of the three leaflets (rows) for the six valve configurations, ordered by increasing overall risk (left to right).","year":"2026","inst":"ETH Zurich, independent research","ctx":"Corso et al., npj Digital Medicine, 2026","w":1772,"h":704,"ar":2.5197,"thumb":"media/thumb/q29.png","alpha":true,"legend":[{"q":"Calcification risk cluster","u":"","cats":[["low","#2aa85a"],["medium-low","#9b4fb4"],["medium-high","#f0a020"],["high","#e5493a"]]}],"links":[["Corso et al., npj Digital Medicine, 2026","https://doi.org/10.1038/s41746-026-03212-1"]],"big":false,"src":"media/full/q29.png"},{"id":"q31","n":31,"room":"sdsc","kind":"image","title":"From sparse to dense","desc":"Stenotic blood flow: sparse and noisy input (left), reconstruction by a conditional variational autoencoder (centre) and reference DNS field (right).","year":"2025","inst":"Swiss Data Science Center, ETH Zurich","ctx":"CMBBE 2025, Barcelona","w":2560,"h":1099,"ar":2.3301,"thumb":"media/thumb/q31.jpg","alpha":false,"legend":[{"q":"Velocity magnitude","u":"(normalised)","lo":"0","hi":"1","stops":["#3d3dca","#030361","#00d0e1","#00ab56","#83c100","#ffc900","#e34f00","#700303","#d04242"]}],"links":[],"big":false,"src":"media/full/q31.jpg"},{"id":"q28","n":32,"room":"sdsc","kind":"image","title":"Zone of Bloody Shear","desc":"Blood-flow streamlines rising above a prosthetic aortic valve, with the viscous shear stress mapped on the ventricular side of its leaflets. Finalist of the Arts & Science Contest.","year":"2026","inst":"ETH Zurich, independent research","ctx":"WCCM-ECCOMAS 2026, Munich","w":2560,"h":2560,"ar":1.0,"thumb":"media/thumb/q28.jpg","alpha":false,"legend":[],"links":[],"big":false,"src":"media/full/q28.jpg"},{"id":"q30","n":33,"room":"sdsc","kind":"video","title":"Jet through the whole aorta","desc":"Volume rendering of velocity magnitude through the whole curved patient-specific aorta as a silicone valve opens and closes; black lines outline the leaflets and the aortic root.","year":"2025","inst":"ETH Zurich, independent research","ctx":"ESB 2025, Zurich","w":948,"h":1300,"ar":0.7292,"thumb":"media/thumb/q30.jpg","alpha":false,"legend":[{"q":"Velocity magnitude","u":"m/s","lo":"0","hi":"2","stops":["#3d3dca","#01015e","#00d0e1","#00ab56","#83c100","#ffc900","#e34f00","#700303","#d34545"]}],"links":[],"big":true,"src":"media/video/q30.mp4","poster":"media/poster/q30.jpg","dur":10.1},{"id":"q32","n":34,"room":"hid","kind":"video","title":"Tracers in the aortic phantom","desc":"Tracer-laden flow in a curved silicone aortic phantom under laser illumination, filmed from a single viewpoint during a 3D-PTV campaign (stabilised, real time).","year":"2026","inst":"Hi-D Imaging AG","ctx":"Experimental flow research","w":1072,"h":1300,"ar":0.825,"thumb":"media/thumb/q32.jpg","alpha":false,"legend":[],"links":[],"big":false,"src":"media/video/q32.mp4","poster":"media/poster/q32.jpg","dur":5.2},{"id":"q43","n":35,"room":"hid","kind":"image","title":"Stenosis against a transcatheter valve","desc":"Mean (left) and fluctuating (right) kinetic energy at peak systole from 3D-PTV in a patient-specific silicone aortic phantom, downstream of a stenotic valve with rigid, thickened leaflets (top) and of a transcatheter aortic valve (bottom). Qualitative rendering of unpublished results.","year":"2026","inst":"Hi-D Imaging AG","ctx":"Experimental flow research, unpublished","w":939,"h":955,"ar":0.9832,"thumb":"media/thumb/q43.jpg","alpha":false,"legend":[{"q":"Mean kinetic energy (left)","u":"","lo":"low","hi":"high","stops":["#171b81","#3862be","#54a8e8","#93daee","#e4f0c4","#f3c573","#e58e46","#c75428","#9c1f20"]},{"q":"Fluctuating kinetic energy (right)","u":"","lo":"low","hi":"high","stops":["#fbfbd8","#ecec41","#e6be00","#e67a00","#e63500","#d60000","#920000","#4d0000","#090000"]}],"links":[],"big":false,"src":"media/full/q43.jpg"},{"id":"q34","n":36,"room":"hid","kind":"image","title":"Lagrangian trajectories","desc":"3D-PTV trajectories over one cardiac cycle downstream of a stenotic valve with rigid, thickened silicone leaflets, reconstructed with OpenPTV2 and OpenPTV-Cloud and coloured by speed.","year":"2026","inst":"Hi-D Imaging AG","ctx":"Experimental flow research, unpublished","w":753,"h":817,"ar":0.9217,"thumb":"media/thumb/q34.jpg","alpha":false,"legend":[{"q":"Trajectory speed","u":"","lo":"low","hi":"high","stops":["#351e58","#4773eb","#25c0e7","#35f394","#a4fc3c","#ebd339","#fc8725","#d83706","#880802"]}],"links":[],"big":false,"src":"media/full/q34.jpg"}];
+        var root = document.documentElement;
+        root.classList.add('js');
+        /* chalk numerals: drawn stroke by stroke when a room comes into view */
+        var rooms = document.querySelectorAll('.room');
+        if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            var io = new IntersectionObserver(function (es) {
+                es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('drawn'); io.unobserve(e.target); } });
+            }, { rootMargin: '0px 0px -15% 0px' });
+            rooms.forEach(function (r) { io.observe(r); });
+        } else { rooms.forEach(function (r) { r.classList.add('drawn'); }); }
+        var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var canHover = window.matchMedia('(hover: hover)').matches;
+        var saveData = navigator.connection && navigator.connection.saveData;
+
+        /* ── Theme ─────────────────────────────────────────────── */
+        var toggle = document.querySelector('.theme-toggle');
+        function syncToggle() {
+            var dark = root.getAttribute('data-theme') === 'dark';
+            toggle.setAttribute('aria-label', dark ? 'Switch to light walls' : 'Switch to dark walls');
+            document.querySelector('meta[name="theme-color"]').setAttribute('content', dark ? '#0b141c' : '#f2f4f6');
+        }
+        toggle.addEventListener('click', function () {
+            var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            root.setAttribute('data-theme', next);
+            try { localStorage.setItem('gallery-theme', next); } catch (e) {}
+            syncToggle();
+        });
+        syncToggle();
+
+        /* ── Filters ───────────────────────────────────────────── */
+        var pieces = Array.prototype.slice.call(document.querySelectorAll('.piece'));
+        var filter = 'all';
+        document.querySelectorAll('.filters button').forEach(function (b) {
+            b.addEventListener('click', function () {
+                filter = b.getAttribute('data-filter');
+                document.querySelectorAll('.filters button').forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+                pieces.forEach(function (p) { p.hidden = !(filter === 'all' || p.getAttribute('data-kind') === filter); });
+                document.querySelectorAll('.room').forEach(function (r) {
+                    r.hidden = !r.querySelector('.piece:not([hidden])');
+                });
+                hang();
+            });
+        });
+
+        /* ── Hanging: justified rows, no orphan on the last row ── */
+        function hang() {
+            var row = parseFloat(getComputedStyle(root).getPropertyValue('--row')) || 250;
+            document.querySelectorAll('.wall').forEach(function (wall) {
+                var items = Array.prototype.slice.call(wall.querySelectorAll('.piece:not([hidden])'));
+                if (!items.length) return;
+                var W = wall.clientWidth - 1;
+                var g = parseFloat(getComputedStyle(wall).columnGap) || 22;
+                var rows = [], cur = [], sum = 0;
+                items.forEach(function (p) {
+                    var ar = parseFloat(p.style.getPropertyValue('--ar'));
+                    cur.push([p, ar]); sum += ar;
+                    var h = (W - g * (cur.length - 1)) / sum;
+                    if (h <= row) { rows.push({ r: cur, h: h }); cur = []; sum = 0; }
+                });
+                if (cur.length) {
+                    var h = (W - g * (cur.length - 1)) / sum;
+                    var big = cur.some(function (c) { return c[0].dataset.big; });
+                    if (big) {
+                        rows.push({ r: cur, h: Math.min(h, row * 1.3) });
+                    } else if (rows.length && h > row * 1.6) {
+                        var prev = rows.pop(), all = prev.r.concat(cur);
+                        var s = all.reduce(function (a, b) { return a + b[1]; }, 0);
+                        rows.push({ r: all, h: (W - g * (all.length - 1)) / s });
+                    } else {
+                        rows.push({ r: cur, h: Math.min(h, row * 1.45) });
+                    }
+                }
+                rows.forEach(function (r) {
+                    r.r.forEach(function (pa) {
+                        pa[0].style.flex = '0 0 auto';
+                        pa[0].style.maxWidth = 'none';
+                        pa[0].style.width = Math.floor(pa[1] * r.h) + 'px';
+                    });
+                });
+            });
+        }
+        hang();
+        var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(hang, 120); });
+
+        /* ── Living walls: videos play while hovered ───────────── */
+        function startPreview(p) {
+            var v = p.querySelector('video');
+            if (!v || reduced || saveData) return;
+            if (!v.src) v.src = v.getAttribute('data-src');
+            var pr = v.play();
+            if (pr && pr.then) pr.then(function () { p.classList.add('playing'); }).catch(function () {});
+            else p.classList.add('playing');
+        }
+        function stopPreview(p) {
+            var v = p.querySelector('video');
+            if (!v) return;
+            v.pause(); p.classList.remove('playing');
+        }
+        if (canHover) {
+            pieces.forEach(function (p) {
+                if (p.getAttribute('data-kind') !== 'video') return;
+                p.addEventListener('mouseenter', function () { startPreview(p); });
+                p.addEventListener('mouseleave', function () { stopPreview(p); });
+                p.addEventListener('focus', function () { startPreview(p); });
+                p.addEventListener('blur', function () { stopPreview(p); });
+            });
+        }
+
+        /* ── Viewer ────────────────────────────────────────────── */
+        var viewer = document.querySelector('.viewer');
+        var fig = document.getElementById('v-figure');
+        var current = -1, lastFocus = null;
+
+        function order() {
+            return pieces.filter(function (p) { return !p.hidden; }).map(function (p) { return +p.getAttribute('data-i'); });
+        }
+        function preload(i) {
+            var it = ITEMS[i]; if (!it || it.kind !== 'image') return;
+            var im = new Image(); im.src = it.src;
+        }
+        function show(i) {
+            var it = ITEMS[i]; current = i;
+            viewer.classList.add('loading');
+            fig.innerHTML = '';
+            var el;
+            if (it.kind === 'image') {
+                el = new Image();
+                el.alt = it.title + '. ' + it.desc;
+                el.decoding = 'async';
+                el.onload = function () { viewer.classList.remove('loading'); el.classList.add('ready'); };
+                el.src = it.src;
+            } else {
+                el = document.createElement('video');
+                el.muted = true; el.loop = true; el.controls = true; el.playsInline = true;
+                el.setAttribute('playsinline', ''); el.preload = 'auto';
+                el.poster = it.poster;
+                el.setAttribute('aria-label', it.title);
+                el.addEventListener('loadeddata', function () { viewer.classList.remove('loading'); el.classList.add('ready'); });
+                el.src = it.src;
+                if (!reduced) { var pr = el.play(); if (pr && pr.catch) pr.catch(function () {}); }
+            }
+            el.width = it.w; el.height = it.h;
+            if (it.alpha) el.classList.add('free');
+            fig.appendChild(el);
+            requestAnimationFrame(function () { if (el.complete) { viewer.classList.remove('loading'); el.classList.add('ready'); } });
+
+            var seq = order(), pos = seq.indexOf(i);
+            document.getElementById('v-counter').innerHTML =
+                '<b>No. ' + String(it.n).padStart(2, '0') + '</b> &middot; ' + (it.kind === 'image' ? 'Image' : 'Video') +
+                ' &middot; ' + (pos + 1) + ' / ' + seq.length;
+            document.getElementById('v-title').textContent = it.title;
+            document.getElementById('v-desc').textContent = it.desc;
+            document.getElementById('v-year').textContent = it.year;
+            document.getElementById('v-inst').textContent = it.inst;
+            document.getElementById('v-ctx').textContent = it.ctx;
+            var lk = document.getElementById('v-links'), lkdt = document.getElementById('v-links-dt'); lk.innerHTML = '';
+            (it.links || []).forEach(function (L, j) { var a = document.createElement('a'); a.href = L[1]; a.textContent = L[0]; a.target = '_blank'; a.rel = 'noopener'; if (j) lk.appendChild(document.createElement('br')); lk.appendChild(a); });
+            lk.hidden = lkdt.hidden = !(it.links && it.links.length);
+            var lg = document.getElementById('v-legend'); lg.innerHTML = '';
+            (it.legend || []).forEach(function (L) {
+                var b = document.createElement('div');
+                var q = document.createElement('div'); q.className = 'lq'; q.textContent = L.q;
+                if (L.u) { var u = document.createElement('span'); u.textContent = ' (' + L.u + ')'; q.appendChild(u); }
+                b.appendChild(q);
+                if (L.stops) {
+                    var bar = document.createElement('div'); bar.className = 'bar';
+                    bar.style.background = 'linear-gradient(90deg,' + L.stops.join(',') + ')';
+                    var t = document.createElement('div'); t.className = 'ticks';
+                    [L.lo, L.mid, L.hi].forEach(function (v) { if (v !== undefined && v !== null) { var s = document.createElement('span'); s.textContent = v; t.appendChild(s); } });
+                    b.appendChild(bar); b.appendChild(t);
+                } else if (L.cats) {
+                    var c = document.createElement('div'); c.className = 'cats';
+                    L.cats.forEach(function (k) { var s = document.createElement('span'); var i = document.createElement('i'); i.style.background = k[1]; s.appendChild(i); s.appendChild(document.createTextNode(k[0])); c.appendChild(s); });
+                    b.appendChild(c);
+                }
+                lg.appendChild(b);
+            });
+            preload(seq[(pos + 1) % seq.length]); preload(seq[(pos - 1 + seq.length) % seq.length]);
+        }
+        function step(d) {
+            var seq = order(), pos = seq.indexOf(current);
+            show(seq[(pos + d + seq.length) % seq.length]);
+        }
+        function open(i) {
+            lastFocus = document.activeElement;
+            pieces.forEach(stopPreview);
+            show(i);
+            viewer.classList.add('open'); viewer.setAttribute('aria-hidden', 'false');
+            document.body.classList.add('locked');
+            viewer.querySelector('.close').focus({ preventScroll: true });
+        }
+        function close() {
+            viewer.classList.remove('open'); viewer.setAttribute('aria-hidden', 'true');
+            document.body.classList.remove('locked');
+            var v = fig.querySelector('video'); if (v) v.pause();
+            setTimeout(function () { if (!viewer.classList.contains('open')) fig.innerHTML = ''; }, 400);
+            if (lastFocus) lastFocus.focus({ preventScroll: true });
+        }
+
+        pieces.forEach(function (p) {
+            p.addEventListener('click', function (ev) {
+                if (ev.metaKey || ev.ctrlKey || ev.shiftKey) return;
+                ev.preventDefault();
+                open(+p.getAttribute('data-i'));
+            });
+        });
+        viewer.querySelector('.close').addEventListener('click', close);
+        viewer.querySelector('.prev').addEventListener('click', function () { step(-1); });
+        viewer.querySelector('.next').addEventListener('click', function () { step(1); });
+        viewer.querySelector('.stage').addEventListener('click', function (ev) {
+            if (ev.target === ev.currentTarget || ev.target === fig) close();
+        });
+        document.addEventListener('keydown', function (ev) {
+            if (!viewer.classList.contains('open')) return;
+            if (ev.key === 'Escape') { ev.preventDefault(); close(); }
+            else if (ev.key === 'ArrowRight') { ev.preventDefault(); step(1); }
+            else if (ev.key === 'ArrowLeft') { ev.preventDefault(); step(-1); }
+            else if (ev.key === 'Tab') {   /* keep focus inside the viewer */
+                var f = viewer.querySelectorAll('button, video[controls]');
+                var first = f[0], last = f[f.length - 1];
+                if (ev.shiftKey && document.activeElement === first) { ev.preventDefault(); last.focus(); }
+                else if (!ev.shiftKey && document.activeElement === last) { ev.preventDefault(); first.focus(); }
+            }
+        });
+        var x0 = null;
+        viewer.addEventListener('touchstart', function (ev) { x0 = ev.touches[0].clientX; }, { passive: true });
+        viewer.addEventListener('touchend', function (ev) {
+            if (x0 === null) return;
+            var dx = ev.changedTouches[0].clientX - x0; x0 = null;
+            if (Math.abs(dx) > 50 && ev.target.tagName !== 'VIDEO') step(dx < 0 ? 1 : -1);
+        }, { passive: true });
+
+        /* Deep link: gallery/#q28 opens that rendering */
+        var m = location.hash.match(/^#p(\d{2})$/);
+        if (m) { var k = +m[1] - 1; if (ITEMS[k]) open(k); }
+    })();
+    </script>
+</body>
+</html>
