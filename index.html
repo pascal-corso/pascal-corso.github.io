@@ -278,6 +278,110 @@
             transform: scale(1.05);
         }
 
+        /* ── Gallery entrance ─────────────────────────────────────────
+           An artist's palette beside the portrait. Its surface is a small
+           window on the gallery (three works dissolving into one another);
+           a gold hairline draws the outline and the thumb hole. On hover the
+           palette tilts as if lifted and a sheen crosses it.               */
+        .profile-photo {
+            display: flex;
+            align-items: flex-end;
+            gap: 1.35rem;
+        }
+
+        .gallery-link {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.55rem;
+            margin-bottom: 0.2rem;
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+        .gallery-link .palette {
+            width: 78px;
+            height: auto;
+            overflow: visible;
+            transform-origin: 40% 70%;
+            filter: drop-shadow(0 6px 14px rgba(5, 20, 33, 0.45));
+            transition: transform 0.55s cubic-bezier(.2, .7, .2, 1), filter 0.55s ease;
+        }
+
+        .gallery-link .pal-img {
+            opacity: 0;
+            animation: palette-dissolve 13.5s ease-in-out infinite;
+        }
+
+        .gallery-link .pal-img.b { animation-delay: 4.5s; }
+        .gallery-link .pal-img.c { animation-delay: 9s; }
+
+        @keyframes palette-dissolve {
+            0%, 100% { opacity: 0; }
+            8%, 33% { opacity: 1; }
+            41% { opacity: 0; }
+        }
+
+        .gallery-link .pal-edge {
+            fill: none;
+            stroke: var(--accent);
+            stroke-width: 0.9;
+            vector-effect: non-scaling-stroke;
+            opacity: 0.95;
+        }
+
+        .gallery-link .pal-sheen {
+            transform: translateX(-90px);
+            transition: transform 0s;
+        }
+
+        .gallery-link .gl-label {
+            position: relative;
+            font-size: 0.66rem;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            padding-left: 0.24em;           /* balances the tracking */
+            opacity: 0.88;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-link .gl-label::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            bottom: -5px;
+            width: 0;
+            height: 1px;
+            background: var(--accent);
+            transition: width 0.45s ease, left 0.45s ease;
+        }
+
+        .gallery-link:hover .palette,
+        .gallery-link:focus-visible .palette {
+            transform: rotate(-7deg) translateY(-3px) scale(1.05);
+            filter: drop-shadow(0 12px 22px rgba(5, 20, 33, 0.55));
+        }
+
+        .gallery-link:hover .pal-sheen,
+        .gallery-link:focus-visible .pal-sheen {
+            transform: translateX(90px);
+            transition: transform 0.9s ease;
+        }
+
+        .gallery-link:hover .gl-label,
+        .gallery-link:focus-visible .gl-label { opacity: 1; }
+
+        .gallery-link:hover .gl-label::after,
+        .gallery-link:focus-visible .gl-label::after { width: 100%; left: 0; }
+
+        .gallery-link:focus-visible { outline: none; }
+        .gallery-link:focus-visible .pal-edge { stroke-width: 1.6; }
+
+        @media (prefers-reduced-motion: reduce) {
+            .gallery-link .pal-img { animation: none; }
+            .gallery-link .pal-img.a { opacity: 1; }
+        }
+
         .profile-links {
             display: flex;
             gap: 1rem;
@@ -2060,6 +2164,28 @@
                 <div class="header-info">
                     <div class="profile-photo">
                         <img src="profile-photo.jpg" alt="Dr Pascal Corso" width="180" height="180">
+                        <a class="gallery-link" href="gallery/index.html" title="Gallery: a scientific journey in images and videos" aria-label="Open the gallery of research images and videos">
+                            <svg class="palette" viewBox="0 0 72 58" aria-hidden="true" focusable="false">
+                                <defs>
+                                    <clipPath id="pal-clip"><path clip-rule="evenodd" d="M36 3C55 3 69 14 69 28C69 37 62 40.2 55 38.6C49 37.3 45.4 40.6 46.5 45.2C47.9 51 43 55 34 55C17 55 3 44 3 29C3 14 17 3 36 3Z M26 37.5A4.6 4.6 0 1 0 16.8 37.5A4.6 4.6 0 1 0 26 37.5Z"/></clipPath>
+                                    <linearGradient id="pal-sheen-g" x1="0" y1="0" x2="1" y2="0">
+                                        <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+                                        <stop offset=".5" stop-color="#fff" stop-opacity=".55"/>
+                                        <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+                                    </linearGradient>
+                                </defs>
+                                <g clip-path="url(#pal-clip)">
+                                    <rect width="72" height="58" fill="#0e1b26"/>
+                                    <image class="pal-img a" href="gallery/media/thumb/q28.jpg" x="-4" y="-10" width="80" height="80" preserveAspectRatio="xMidYMid slice"/>
+                                    <image class="pal-img b" href="gallery/media/thumb/q22.jpg" x="-4" y="-4" width="80" height="66" preserveAspectRatio="xMidYMid slice"/>
+                                    <image class="pal-img c" href="gallery/media/thumb/q34.jpg" x="-4" y="-6" width="80" height="70" preserveAspectRatio="xMidYMid slice"/>
+                                    <g transform="skewX(-18)"><rect class="pal-sheen" x="-10" y="-10" width="26" height="80" fill="url(#pal-sheen-g)"/></g>
+                                </g>
+                                <path class="pal-edge" d="M36 3C55 3 69 14 69 28C69 37 62 40.2 55 38.6C49 37.3 45.4 40.6 46.5 45.2C47.9 51 43 55 34 55C17 55 3 44 3 29C3 14 17 3 36 3Z"/>
+                                <path class="pal-edge" d="M26 37.5A4.6 4.6 0 1 0 16.8 37.5A4.6 4.6 0 1 0 26 37.5Z"/>
+                            </svg>
+                            <span class="gl-label">Gallery</span>
+                        </a>
                     </div>
 
                     <div class="profile-links">
