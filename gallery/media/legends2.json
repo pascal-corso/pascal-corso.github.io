@@ -636,5 +636,118 @@
     "#ff001e"
    ]
   }
+ ],
+ "q02": [
+  {
+   "q": "Parts list",
+   "u": "numbers as on the drawing",
+   "parts": [
+    [
+     1,
+     "Deep-groove ball bearing, d 90, D 160, with integral retaining ring",
+     2
+    ],
+    [
+     2,
+     "Cylindrical hub carrying the spokes of the moving part, without M12 tapped holes on its flank",
+     1
+    ],
+    [
+     3,
+     "Spoke of the moving side ring",
+     24
+    ],
+    [
+     4,
+     "Moving side ring",
+     2
+    ],
+    [
+     5,
+     "Bar carrying the flutes",
+     20
+    ],
+    [
+     6,
+     "String-plucking hook",
+     40
+    ],
+    [
+     7,
+     "Flute",
+     20
+    ],
+    [
+     8,
+     "Spoke of the fixed side ring",
+     12
+    ],
+    [
+     9,
+     "Fixed side ring",
+     2
+    ],
+    [
+     10,
+     "Tensioner support",
+     48
+    ],
+    [
+     11,
+     "Tensioner element",
+     96
+    ],
+    [
+     12,
+     "Peg for tensioning the string",
+     48
+    ],
+    [
+     13,
+     "Fixed central ring carrying the frogs",
+     1
+    ],
+    [
+     14,
+     "Frog",
+     12
+    ],
+    [
+     15,
+     "Spoke of the fixed central ring",
+     6
+    ],
+    [
+     16,
+     "Rod holding the long tipping element",
+     2
+    ],
+    [
+     17,
+     "Long element tipping the flutes head down",
+     2
+    ],
+    [
+     18,
+     "Short element tipping the flutes head up",
+     2
+    ],
+    [
+     19,
+     "Rod holding the short tipping element",
+     2
+    ],
+    [
+     20,
+     "Resonating string",
+     20
+    ],
+    [
+     21,
+     "Cylindrical hub carrying the spokes of the moving part, with M12 tapped holes on its flank",
+     1
+    ]
+   ]
+  }
  ]
 }
